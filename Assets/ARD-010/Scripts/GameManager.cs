@@ -1,19 +1,31 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
     public enum GameState {Start, Playing, End}
     public GameState gameState;
+    public enum PlayerTurn {PlayerA, PlayerB}
+
+    public Transform playerTransform;
+
+    public InputActionAsset InputActions;
+    private InputAction debugButton;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    {
-        gameState = GameState.Start;
+    {   
+        AssignVariables();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (debugButton.WasPressedThisFrame())
+        {
+            Debug.Log(playerTransform.position);
+        }
+
         if (gameState == GameState.Start)
         {
             // Do pre-game stuff, what should happen BEFORE players start playing?
@@ -29,5 +41,14 @@ public class GameManager : MonoBehaviour
             // Do end-game stuff, what should happen AFTER players finish?
             /// End-game UI with resulting text and buttons to restart
         }
+    }
+
+    void AssignVariables()
+    {
+        playerTransform = GameObject.Find("Main Camera").transform;
+        
+        debugButton = InputSystem.actions.FindAction("Debug");
+
+        gameState = GameState.Start;
     }
 }
