@@ -16,7 +16,6 @@ public class GameManager : MonoBehaviour
     {
         if (gameState == GameState.Start)
         {
-            Debug.Log("Start...");
             // Do pre-game stuff, what should happen BEFORE players start playing?
             /// Pre-game UI with introductory text and buttons to get started
         }
