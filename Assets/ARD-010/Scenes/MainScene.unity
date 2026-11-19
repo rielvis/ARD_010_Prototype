@@ -1340,7 +1340,7 @@ GameObject:
   - component: {fileID: 1054999231}
   - component: {fileID: 1054999232}
   m_Layer: 0
-  m_Name: PlacementManager
+  m_Name: InteractionManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

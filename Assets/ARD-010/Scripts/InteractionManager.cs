@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-public class PlacementManager : MonoBehaviour
+public class InteractionManager : MonoBehaviour
 {
     [Header("AR Managers on XR Origin")]
     public ARRaycastManager raycastManager;
@@ -61,5 +61,10 @@ public class PlacementManager : MonoBehaviour
         {
             gameManager.SetGSPlaying();
         }
+    }
+
+    void PickUpObject()
+    {
+        
     }
 }
