@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState {Start, Playing, End}
+    public enum GameState {Start, Setting, Playing, End}
     public GameState gameState;
     public enum PlayerTurn {PlayerA, PlayerB}
 
@@ -30,6 +30,11 @@ public class GameManager : MonoBehaviour
         {
             // Do pre-game stuff, what should happen BEFORE players start playing?
             /// Pre-game UI with introductory text and buttons to get started
+        }
+        else if (gameState == GameState.Setting)
+        {
+            // We are setting the puzzle root down.
+            /// Once placed, it cannot be moved and we can begin playing.
         }
         else if (gameState == GameState.Playing)
         {

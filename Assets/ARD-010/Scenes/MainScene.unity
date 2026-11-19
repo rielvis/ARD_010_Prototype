@@ -743,6 +743,7 @@ MonoBehaviour:
   planeManager: {fileID: 1827886101}
   anchorManager: {fileID: 1827886099}
   puzzleRoot: {fileID: 325202620}
+  playerTransform: {fileID: 1993373000}
 --- !u!1 &1176220212
 GameObject:
   m_ObjectHideFlags: 0

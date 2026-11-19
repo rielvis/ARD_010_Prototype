@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
@@ -11,8 +12,14 @@ public class PlacementManager : MonoBehaviour
     public ARPlaneManager planeManager;
     public ARAnchorManager anchorManager;
 
+    [Header("Game Manager")]
+    public GameManager gameManager;
+
     [Header("Puzzle Root")]
     public Transform puzzleRoot;
+
+    [Header("Player")]
+    public Transform playerTransform;
 
     // The raycast writes its results into this list.
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
@@ -28,15 +35,31 @@ public class PlacementManager : MonoBehaviour
     {
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
+        
+        if (gameManager.gameState == GameManager.GameState.Setting)
+        {
+            PlacePuzzle();
+        }
+    }
 
+    void PlacePuzzle()
+    {
         Vector2 screenPosition = Pointer.current.position.ReadValue();
-
         // Fire a ray from the sccreen into the "real world". Did it hit a detected surface?
         if (raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneWithinPolygon))
         {
-            Pose hitPose = hits[0].pose; // hits[0] is the closest surface
-            puzzleRoot.SetPositionAndRotation(hitPose.position, hitPose.rotation);
+            Pose hitPose = hits[0].pose;
+            Vector3 forward = playerTransform.forward;
+            forward.y = 0f;
+
+            Quaternion rotation = Quaternion.LookRotation(forward);
+            puzzleRoot.SetPositionAndRotation(hitPose.position, rotation);
             puzzleRoot.gameObject.SetActive(true);
+        }
+
+        if (puzzleRoot.gameObject.activeInHierarchy){}
+        {
+            gameManager.gameState = GameManager.GameState.Playing;
         }
     }
 }
