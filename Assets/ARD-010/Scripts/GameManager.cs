@@ -32,9 +32,9 @@ public class GameManager : MonoBehaviour
     public GameObject bpRestartButton;
 
     [Header("Game Colours")]
-    public Color playerAColor = new Color(1f, 0f, 0f, 0.5f);
-    public Color playerBColor = new Color(0f, 0f, 1f, 0.5f);
-    public Color gameColor = new Color(0f, 1f, 0f, 0.5f);
+    public Color playerAColor;
+    public Color playerBColor;
+    public Color gameColor;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -81,44 +81,49 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void SetGameState(GameState state)
-    {
-        gameState = state;
-    }
-
     public void SetGSStart()
     {
         SetGameState(GameState.Start);
         // ResetPuzzles();
-        UpdateUI();
     }
     
     public void SetGSSetting()
     {
         SetGameState(GameState.Setting);
-        UpdateUI();
     }
 
-    public void SetGSPause()
+    public void SetGSPass()
     {
-        SetGameState(GameState.Pass);
-        UpdateUI();
+        if (gameState != GameState.Pass)
+        {
+            SetGameState(GameState.Pass);
+        
+            // Switch player turn during pass
+            // if (playerTurn == PlayerTurn.PlayerA)
+            // {
+            //     playerTurn = PlayerTurn.PlayerB;
+            // }
+            // else if (playerTurn == PlayerTurn.PlayerB)
+            // {
+            //     playerTurn = PlayerTurn.PlayerA;
+            // }
+            playerTurn = playerTurn == PlayerTurn.PlayerB ? PlayerTurn.PlayerA : PlayerTurn.PlayerB;
+
+        }
+        else if (gameState == GameState.Pass)
+        {
+            // Return to playing
+            SetGameState(GameState.Playing);
+        }
     }
     public void SetGSPlaying()
     {
         SetGameState(GameState.Playing);
-        UpdateUI();
     }
 
     public void SetGSEnd()
     {
         SetGameState(GameState.End);
-        UpdateUI();
-    }
-
-    public void ResetPuzzles()
-    {
-        
     }
 
     // public void ShowUI()
@@ -130,6 +135,12 @@ public class GameManager : MonoBehaviour
     // {
     //     canvas.gameObject.SetActive(false);
     // }
+
+    void SetGameState(GameState state)
+    {
+        gameState = state;
+        UpdateUI();
+    }
 
     public void UpdateUI()
     {
@@ -202,7 +213,10 @@ public class GameManager : MonoBehaviour
 
             centrePanel.SetActive(false);
 
-            bottomPanel.SetActive(false);
+            bottomPanel.SetActive(true);
+            bpPassButton.SetActive(true);
+            bpBeginButton.SetActive(false);
+            bpRestartButton.SetActive(false);
         }
         else if (gameState == GameState.End)
         {

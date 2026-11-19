@@ -392,7 +392,7 @@ GameObject:
   - component: {fileID: 362366168}
   - component: {fileID: 362366167}
   m_Layer: 5
-  m_Name: UnpauseButton
+  m_Name: PassButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -464,7 +464,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 367922892}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: SetGSPlaying
+        m_MethodName: SetGSPass
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -557,16 +557,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameState: 0
+  playerTurn: 0
   playerTransform: {fileID: 1993373000}
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   headerPanel: {fileID: 745441386}
   headerText: {fileID: 1176220214}
+  playerIndicator: {fileID: 354451039}
+  playerLetter: {fileID: 737485035}
   centrePanel: {fileID: 1035332009}
   centreText: {fileID: 18196503}
   bottomPanel: {fileID: 1781425353}
   bpBeginButton: {fileID: 1473073913}
-  bpUnpauseButton: {fileID: 362366165}
+  bpPassButton: {fileID: 362366165}
   bpRestartButton: {fileID: 781207045}
+  playerAColor: {r: 1, g: 0, b: 0, a: 0.49803922}
+  playerBColor: {r: 0, g: 0, b: 1, a: 0.49803922}
+  gameColor: {r: 0, g: 1, b: 0, a: 0.49803922}
 --- !u!1 &497637935
 GameObject:
   m_ObjectHideFlags: 0
@@ -920,7 +926,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.74509805, b: 0.496063, a: 0.49803922}
+  m_Color: {r: 0, g: 0.74509805, b: 0.49803922, a: 0.49803922}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1119,7 +1125,7 @@ GameObject:
   - component: {fileID: 1009010000}
   - component: {fileID: 1009009999}
   m_Layer: 5
-  m_Name: UnpauseButtonText
+  m_Name: PassButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1164,7 +1170,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: UNPAUSE
+  m_text: PASS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
