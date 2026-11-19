@@ -301,6 +301,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDetector
   raycastManager: {fileID: 1827886100}
+--- !u!65 &180363506 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 5739338040156185347, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+  m_PrefabInstance: {fileID: 7568847480314625244}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &325202620 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
@@ -557,6 +562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameState: 0
+  previousGameState: 0
   playerTurn: 0
   playerTransform: {fileID: 1993373000}
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -1716,6 +1722,75 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1389302225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1389302226}
+  - component: {fileID: 1389302227}
+  - component: {fileID: 1389302228}
+  m_Layer: 0
+  m_Name: OutOfBoundsDetector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1389302226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1389302225}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1993373000}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1389302227
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1389302225}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.05
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1389302228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1389302225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b279375049bba48a1ea5b084eb4a4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfBoundsDetector
+  gameManager: {fileID: 367922892}
+  sideA: {fileID: 180363506}
+  sideB: {fileID: 1547440439}
 --- !u!1 &1402063563
 GameObject:
   m_ObjectHideFlags: 0
@@ -1986,6 +2061,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1473073913}
   m_CullTransparentMesh: 1
+--- !u!65 &1547440439 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 7754838191629448221, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+  m_PrefabInstance: {fileID: 7568847480314625244}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1566032795
 GameObject:
   m_ObjectHideFlags: 0
@@ -2334,7 +2414,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1389302226}
   m_Father: {fileID: 861558269}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1993373001
@@ -2585,6 +2666,10 @@ PrefabInstance:
     - target: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
       propertyPath: m_Name
       value: PuzzleRoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
       propertyPath: m_LocalPosition.x

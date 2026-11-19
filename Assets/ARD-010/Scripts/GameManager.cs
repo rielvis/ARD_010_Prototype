@@ -7,8 +7,9 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState {Start, Setting, Pass, Playing, End}
+    public enum GameState {Start, Setting, Pass, OutOfBounds, Playing, End}
     public GameState gameState;
+    public GameState previousGameState;
     public enum PlayerTurn {PlayerA, PlayerB}
     public PlayerTurn playerTurn;
 
@@ -52,32 +53,6 @@ public class GameManager : MonoBehaviour
         if (debugButton.WasPressedThisFrame())
         {
             Debug.Log(playerTransform.position);
-        }
-
-        if (gameState == GameState.Start)
-        {
-            // Do pre-game stuff, what should happen BEFORE players start playing?
-            /// Pre-game UI with introductory text and buttons to get started
-        }
-        else if (gameState == GameState.Setting)
-        {
-            // We are setting the puzzle root down.
-            /// Once placed, it cannot be moved and we can begin playing.
-        }
-        else if (gameState == GameState.Pass)
-        {
-            // Passing state
-        }
-        else if (gameState == GameState.Playing)
-        {
-            // Do mid-game stuff, what should happen WHILE players are playing?
-            /// Mid-game UI with info-text and buttons to trigger player passover
-            /// During one player's turn, they cannot peek at the other side.
-        }
-        else if (gameState == GameState.End)
-        {
-            // Do end-game stuff, what should happen AFTER players finish?
-            /// End-game UI with resulting text and buttons to restart
         }
     }
 
@@ -126,6 +101,12 @@ public class GameManager : MonoBehaviour
         SetGameState(GameState.End);
     }
 
+    public void SetGSOutOfBounds()
+    {
+        SetGameState(GameState.OutOfBounds);
+        Debug.Log("Player is out of bounds!");
+    }
+
     // public void ShowUI()
     // {
     //     canvas.gameObject.SetActive(true);
@@ -138,6 +119,7 @@ public class GameManager : MonoBehaviour
 
     void SetGameState(GameState state)
     {
+        previousGameState = gameState;
         gameState = state;
         UpdateUI();
     }
