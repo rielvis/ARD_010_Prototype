@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using UnityEngine.UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     public enum GameState {Start, Setting, Pass, Playing, End}
     public GameState gameState;
     public enum PlayerTurn {PlayerA, PlayerB}
+    public PlayerTurn playerTurn;
 
     [Header("Player")]
     public Transform playerTransform;
@@ -20,6 +22,8 @@ public class GameManager : MonoBehaviour
     [Header("UI Elements")]
     public GameObject headerPanel;
     public TMP_Text headerText;
+    public GameObject playerIndicator;
+    public TMP_Text playerLetter;
     public GameObject centrePanel;
     public TMP_Text centreText;
     public GameObject bottomPanel;
@@ -28,9 +32,9 @@ public class GameManager : MonoBehaviour
     public GameObject bpRestartButton;
 
     [Header("Game Colours")]
-    public Color playerAColor = new Color();
-    public Color playerBColor = new Color();
-    public Color gameColor = new Color();
+    public Color playerAColor = new Color(1f, 0f, 0f, 0.5f);
+    public Color playerBColor = new Color(0f, 0f, 1f, 0.5f);
+    public Color gameColor = new Color(0f, 1f, 0f, 0.5f);
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -129,10 +133,22 @@ public class GameManager : MonoBehaviour
 
     public void UpdateUI()
     {
+        if (playerTurn == PlayerTurn.PlayerA)
+        {
+            // UI panels are playerA colors
+        }
+        else
+        {
+            // UI panels are playerB colors
+        }
+        
         if (gameState == GameState.Start)
         {
             headerPanel.SetActive(true);
             headerText.text = "ARD-010 Prototype";
+
+            playerIndicator.SetActive(true);
+            playerLetter.text = "";
 
             centrePanel.SetActive(true);
             centreText.text = "Welcome to ARD-010 Prototype!\nSID: 2500162\n\nThis is a small prototype of a pass-and-play AR game where you and one other player are on opposite sides of a wall. You must work together to solve various puzzles to complete the game.\n\nTap 'BEGIN' to start";
@@ -150,6 +166,9 @@ public class GameManager : MonoBehaviour
             headerPanel.SetActive(true);
             headerText.text = "Scan the room and tap where you want to place the puzzle.";
 
+            playerIndicator.SetActive(true);
+            playerLetter.text = "";
+
             centrePanel.SetActive(false);
             bottomPanel.SetActive(false);
         }
@@ -157,7 +176,10 @@ public class GameManager : MonoBehaviour
         {
             // Do pause stuff
             headerPanel.SetActive(true);
-            headerText.text = "ARD-010 Prototype\n\nPress 'PLAY' to return to your game.";
+            headerText.text = "ARD-010 Prototype";
+
+            playerIndicator.SetActive(true);
+            playerLetter.text = "";
 
             centrePanel.SetActive(true);
             centreText.text = "Passing to other player...";
@@ -174,6 +196,9 @@ public class GameManager : MonoBehaviour
             
             headerPanel.SetActive(true);
             headerText.text = "Current Player:";
+
+            playerIndicator.SetActive(true);
+            playerLetter.text = playerTurn == PlayerTurn.PlayerA ? "A" : "B";
 
             centrePanel.SetActive(false);
 
