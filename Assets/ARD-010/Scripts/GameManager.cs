@@ -211,6 +211,9 @@ public class GameManager : MonoBehaviour
             headerPanel.SetActive(true);
             headerText.text = "ARD-010 Prototype";
 
+            playerIndicator.SetActive(true);
+            playerLetter.text = "";
+
             centrePanel.SetActive(true);
             centreText.text = "You've completed the game!\n\nPress 'RESTART' to reset and play again!";
 
