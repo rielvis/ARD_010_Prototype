@@ -57,9 +57,9 @@ public class PlacementManager : MonoBehaviour
             puzzleRoot.gameObject.SetActive(true);
         }
 
-        if (puzzleRoot.gameObject.activeInHierarchy){}
+        if (puzzleRoot.gameObject.activeInHierarchy)
         {
-            gameManager.gameState = GameManager.GameState.Playing;
+            gameManager.SetGSPlaying();
         }
     }
 }
