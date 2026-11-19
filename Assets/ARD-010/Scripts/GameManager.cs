@@ -1,21 +1,45 @@
+using System;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState {Start, Setting, Playing, End}
+    public enum GameState {Start, Setting, Pass, Playing, End}
     public GameState gameState;
     public enum PlayerTurn {PlayerA, PlayerB}
 
+    [Header("Player")]
     public Transform playerTransform;
 
+    [Header("Input")]
     public InputActionAsset InputActions;
     private InputAction debugButton;
+
+    [Header("UI Elements")]
+    public GameObject headerPanel;
+    public TMP_Text headerText;
+    public GameObject centrePanel;
+    public TMP_Text centreText;
+    public GameObject bottomPanel;
+    public GameObject bpBeginButton;
+    public GameObject bpPassButton;
+    public GameObject bpRestartButton;
+
+    [Header("Game Colours")]
+    public Color playerAColor = new Color();
+    public Color playerBColor = new Color();
+    public Color gameColor = new Color();
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
-        AssignVariables();
+        playerTransform = GameObject.Find("Main Camera").transform;
+        debugButton = InputSystem.actions.FindAction("Debug");
+
+        SetGSStart();
+        
     }
 
     // Update is called once per frame
@@ -36,10 +60,15 @@ public class GameManager : MonoBehaviour
             // We are setting the puzzle root down.
             /// Once placed, it cannot be moved and we can begin playing.
         }
+        else if (gameState == GameState.Pass)
+        {
+            // Passing state
+        }
         else if (gameState == GameState.Playing)
         {
             // Do mid-game stuff, what should happen WHILE players are playing?
             /// Mid-game UI with info-text and buttons to trigger player passover
+            /// During one player's turn, they cannot peek at the other side.
         }
         else if (gameState == GameState.End)
         {
@@ -48,12 +77,122 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void AssignVariables()
+    void SetGameState(GameState state)
     {
-        playerTransform = GameObject.Find("Main Camera").transform;
-        
-        debugButton = InputSystem.actions.FindAction("Debug");
+        gameState = state;
+    }
 
-        gameState = GameState.Start;
+    public void SetGSStart()
+    {
+        SetGameState(GameState.Start);
+        // ResetPuzzles();
+        UpdateUI();
+    }
+    
+    public void SetGSSetting()
+    {
+        SetGameState(GameState.Setting);
+        UpdateUI();
+    }
+
+    public void SetGSPause()
+    {
+        SetGameState(GameState.Pass);
+        UpdateUI();
+    }
+    public void SetGSPlaying()
+    {
+        SetGameState(GameState.Playing);
+        UpdateUI();
+    }
+
+    public void SetGSEnd()
+    {
+        SetGameState(GameState.End);
+        UpdateUI();
+    }
+
+    public void ResetPuzzles()
+    {
+        
+    }
+
+    // public void ShowUI()
+    // {
+    //     canvas.gameObject.SetActive(true);
+    // }
+
+    // public void HideUI()
+    // {
+    //     canvas.gameObject.SetActive(false);
+    // }
+
+    public void UpdateUI()
+    {
+        if (gameState == GameState.Start)
+        {
+            headerPanel.SetActive(true);
+            headerText.text = "ARD-010 Prototype";
+
+            centrePanel.SetActive(true);
+            centreText.text = "Welcome to ARD-010 Prototype!\nSID: 2500162\n\nThis is a small prototype of a pass-and-play AR game where you and one other player are on opposite sides of a wall. You must work together to solve various puzzles to complete the game.\n\nTap 'BEGIN' to start";
+
+            bottomPanel.SetActive(true);
+            bpBeginButton.SetActive(true);
+            bpPassButton.SetActive(false);
+            bpRestartButton.SetActive(false);
+        }
+        else if (gameState == GameState.Setting)
+        {
+            // We are setting the puzzle root down.
+            /// Once placed, it cannot be moved and we can begin playing.
+
+            headerPanel.SetActive(true);
+            headerText.text = "Scan the room and tap where you want to place the puzzle.";
+
+            centrePanel.SetActive(false);
+            bottomPanel.SetActive(false);
+        }
+        else if (gameState == GameState.Pass)
+        {
+            // Do pause stuff
+            headerPanel.SetActive(true);
+            headerText.text = "ARD-010 Prototype\n\nPress 'PLAY' to return to your game.";
+
+            centrePanel.SetActive(true);
+            centreText.text = "Passing to other player...";
+
+            bottomPanel.SetActive(true);
+            bpPassButton.SetActive(true);
+            bpBeginButton.SetActive(false);
+            bpRestartButton.SetActive(false);
+        }
+        else if (gameState == GameState.Playing)
+        {
+            // Do mid-game stuff, what should happen WHILE players are playing?
+            /// Mid-game UI with info-text and buttons to trigger player passover
+            
+            headerPanel.SetActive(true);
+            headerText.text = "Current Player:";
+
+            centrePanel.SetActive(false);
+
+            bottomPanel.SetActive(false);
+        }
+        else if (gameState == GameState.End)
+        {
+            // Do end-game stuff, what should happen AFTER players finish?
+            /// End-game UI with resulting text and buttons to restart
+            headerPanel.SetActive(true);
+            headerText.text = "ARD-010 Prototype";
+
+            centrePanel.SetActive(true);
+            centreText.text = "You've completed the game!\n\nPress 'RESTART' to reset and play again!";
+
+            bottomPanel.SetActive(true);
+            bpRestartButton.SetActive(true);
+            bpPassButton.SetActive(false);
+            bpBeginButton.SetActive(false);
+        }
     }
 }
