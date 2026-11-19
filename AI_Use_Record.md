@@ -1,0 +1,64 @@
+# AI Use Record (ARD-010)
+### *Research & Troubleshooting*
+#### Q: How do I set up an AR project in Unity 6?
+- *Outlined step-by-step how to create a Unity 6 project, how to install AR packages, how to enable XR plug-in management, configure the scene with an XR origin and AR session object, add AR tracking components, to configure mobilr platform settings, a template object placement script, and setup for testing on a real device.*
+
+#### Q: When I run the project in the Unity Editor, it shows tracked planes in the scene view as above the simulated "physical" environment. Is this something that needs to be fixed, and if so how?
+- *Explained possible culprits for the error, but none of the errors were present in my project. I concluded that this was normal behaviour for the editor, as it appeared to be a separate instance of the game objects I had made. I have more to learn about Unity AR.*
+
+#### Q: When I place a cube in a Unity 3D AR project, and using the template virtual environment, the cube is drawn over the virtual environment. Is this normal? The cube appears through walls, furniture, and the floor, but I don't want this to be the case.
+- *Explained how this is normal behaviour for the XR simulator, because it is simulating how AR content will always be drawn on top of a camera feed. It offered some suggestions on how to use occlusion techniques in Unity.*
+
+#### Q: Will anything bad happen if I turn off burst compilation in Unity?
+- *Explained how nothing bad will happen for smaller projects with Burst compilation turned off. It explained what Burst compilation is and the benefits it provides against standard compilation. I asked this because I was getting Burst compilation errors that made it difficult to work on my project, and turning off Burst compilation resolved that, but I was not certain whether it would lead to substantial issues later.*
+
+#### Q: I have an XR Origin object in an AR project on Unity. In the XR Origin component, it lists the Camera Y Offset as 1.1176. Why is that? Should it be set to that, or can I put it to 0?
+- *I was noticing my tracking was raised above the simulated environment in the Editor, and this was confusing and therefore hindering me from progressing. Copilot explained why the offset was there and that for AR projects, it is okay to set it to 0.*
+
+#### Q: I have an AR project in Unity 6. I have a placement script that places a defined object where-ever my ARRaycastManager detects a hit. In the XR simulator, it places that object at the position but the rotation does not change according to the camera rotation. But when I build to device, the rotation changes in line with the camera. I want to specify the rotation according/relative to the camera.
+- *"This is a very common AR Foundation issue. On device, your raycast hit pose contains a rotation derived from the detected surface, whereas in the XR Simulator the simulated plane often has a fixed orientation that doesn't behave exactly like a real tracked plane. If you want the placed object's rotation to be determined by the camera rather than the hit pose rotation, don't use hitPose.rotation directly. Instead, calculate a rotation from the AR camera:"*
+  ```
+  Transform cameraTransform = Camera.main.transform;
+
+  Vector3 forward = cameraTransform.forward;
+  forward.y = 0f; // Keep object upright
+
+  Quaternion rotation = Quaternion.LookRotation(forward);
+
+  spawnedObject.transform.SetPositionAndRotation(
+      hitPose.position,
+      rotation
+  );
+
+### *Coding Assistance*
+#### Q: I have a GameObject called "Wall" that is a 3D cube. I want to be able to tap on it through the screen and detect it that way.
+- *Produced the following code example that I referred to for [ObjectDetector.cs]():*
+  ```
+  using UnityEngine;
+
+  public class TapDetector : MonoBehaviour
+  {
+      void Update()
+      {
+          if (Input.touchCount == 0)
+              return;
+
+          Touch touch = Input.GetTouch(0);
+
+          if (touch.phase == TouchPhase.Began)
+          {
+              Ray ray = Camera.main.ScreenPointToRay(touch.position);
+
+              if (Physics.Raycast(ray, out RaycastHit hit))
+              {
+                  Debug.Log("Hit: " + hit.collider.gameObject.name);
+
+                  if (hit.collider.gameObject.name == "Wall")
+                  {
+                      Debug.Log("Wall tapped!");
+                  }
+              }
+          }
+      }
+  }
+    ``
