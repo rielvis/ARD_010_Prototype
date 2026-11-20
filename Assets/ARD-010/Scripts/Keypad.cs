@@ -6,14 +6,26 @@ using UnityEngine.XR.ARSubsystems;
 
 public class Keypad : MonoBehaviour
 {
+    [Header("Keypad Variables")]
     [SerializeField] private string code;
     public string input;
     public bool isLocked;
 
+    [Header("Managers")]
     public GameManager gameManager;
-
     public ARRaycastManager raycastManager;
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
+
+    [Header("Input Lights")]
+    [SerializeField] private Renderer light1;
+    [SerializeField] private Renderer light2;
+    [SerializeField] private Renderer light3;
+    [SerializeField] private Renderer light4;
+    [SerializeField] private Renderer light5;
+
+    public Material noLight;
+    public Material greenLight;
+    public Material yellowLight;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,6 +39,7 @@ public class Keypad : MonoBehaviour
     void Update()
     {
         KeyPressDetection();
+        InputLights();
 
         /// If the inputted sequence matches the code, the keypad unlocks
         /// Else, the input resets and the code is wrong
@@ -63,6 +76,51 @@ public class Keypad : MonoBehaviour
             if (hit.collider.gameObject.tag == "Button")
                 input += hit.collider.gameObject.GetComponent<KeypadButton>().number;
                 Debug.Log(input);
+        }
+    }
+
+    void InputLights()
+    {
+        if (input.Length == 0 && isLocked == true)
+        {
+            light1.material = noLight;
+            light2.material = noLight;
+            light3.material = noLight;
+            light4.material = noLight;
+            light5.material = noLight;
+        }
+        else if (isLocked == false)
+        {
+            light1.material = greenLight;
+            light2.material = greenLight;
+            light3.material = greenLight;
+            light4.material = greenLight;
+            light5.material = greenLight;
+        }
+        
+        if (input.Length >= 1 && isLocked == true)
+        {
+            light1.material = yellowLight;
+        }
+        
+        if (input.Length >= 2 && isLocked == true)
+        {
+            light2.material = yellowLight;
+        }
+
+        if (input.Length >= 3 && isLocked == true)
+        {
+            light3.material = yellowLight;
+        }
+
+        if (input.Length >= 4 && isLocked == true)
+        {
+            light4.material = yellowLight;
+        }
+
+        if (input.Length >= 5 && isLocked == true)
+        {
+            light5.material = yellowLight;
         }
     }
 }
