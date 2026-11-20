@@ -21,13 +21,27 @@ public class Keypad : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ObjectDetection();
-        /// Detect which keys are being pressed
-        /// Record those key presses in a sequence
+        KeyPressDetection();
+
         /// If the inputted sequence matches the code, the keypad unlocks
+        /// Else, the input resets and the code is wrong
+        
+        if (input.Length >= code.Length)
+        {
+            if (input == code)
+            {
+                Debug.Log("Correct code!");
+                input = "";
+            }
+            else
+            {
+                Debug.Log("Wrong code!");
+                input = "";
+            }
+        }
     }
 
-    void ObjectDetection()
+    void KeyPressDetection()
     {
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
 
