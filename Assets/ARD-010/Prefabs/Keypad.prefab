@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 5947687847848026488}
   - component: {fileID: 6135115004153227995}
   - component: {fileID: 5712775855817579438}
+  - component: {fileID: 6811730315432025959}
   m_Layer: 0
   m_Name: Button1
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -112,6 +113,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6811730315432025959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788515053119396767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 49
 --- !u!1 &1048064648567994224
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,9 +138,10 @@ GameObject:
   - component: {fileID: 2507639334339575342}
   - component: {fileID: 2168372020388910138}
   - component: {fileID: 8449201378918952299}
+  - component: {fileID: 4254334374155327279}
   m_Layer: 0
   m_Name: Button9
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -224,6 +239,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4254334374155327279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1048064648567994224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 57
 --- !u!1 &3148427471492881887
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,9 +264,10 @@ GameObject:
   - component: {fileID: 7637323539900945742}
   - component: {fileID: 9037246785019796103}
   - component: {fileID: 5769699060543526352}
+  - component: {fileID: 2415271142711645727}
   m_Layer: 0
   m_Name: Button8
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -336,6 +365,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2415271142711645727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3148427471492881887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 56
 --- !u!1 &3195707571942792516
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,9 +390,10 @@ GameObject:
   - component: {fileID: 3203184752382935160}
   - component: {fileID: 4905616463177693032}
   - component: {fileID: 1675246566727242047}
+  - component: {fileID: 2704698883274989063}
   m_Layer: 0
   m_Name: Button6
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -448,6 +491,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2704698883274989063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3195707571942792516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 54
 --- !u!1 &4496369095566720164
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,9 +628,10 @@ GameObject:
   - component: {fileID: 4158086607560377595}
   - component: {fileID: 2365656480792420509}
   - component: {fileID: 898589564384929498}
+  - component: {fileID: 7789514616880823878}
   m_Layer: 0
   m_Name: Button3
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -672,6 +729,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7789514616880823878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5146319315374771669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 51
 --- !u!1 &5768207970787262339
 GameObject:
   m_ObjectHideFlags: 0
@@ -684,9 +754,10 @@ GameObject:
   - component: {fileID: 2887764284000448822}
   - component: {fileID: 7025290378086239731}
   - component: {fileID: 2800703489167649936}
+  - component: {fileID: 4757802847226692583}
   m_Layer: 0
   m_Name: Button7
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -784,6 +855,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4757802847226692583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5768207970787262339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 55
 --- !u!1 &7146563521704088510
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,9 +880,10 @@ GameObject:
   - component: {fileID: 8074352016747041789}
   - component: {fileID: 7807931582912463741}
   - component: {fileID: 1188167491780174976}
+  - component: {fileID: 7938106463177086088}
   m_Layer: 0
   m_Name: Button5
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -896,6 +981,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7938106463177086088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7146563521704088510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 53
 --- !u!1 &7390142428653271119
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,9 +1006,10 @@ GameObject:
   - component: {fileID: 447455029404292275}
   - component: {fileID: 8766886742258501}
   - component: {fileID: 5296172154446324307}
+  - component: {fileID: 379386813372649917}
   m_Layer: 0
   m_Name: Button2
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1008,6 +1107,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &379386813372649917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7390142428653271119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 50
 --- !u!1 &7823549672103436432
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,6 +1132,7 @@ GameObject:
   - component: {fileID: 4999117726093331145}
   - component: {fileID: 50791403945868409}
   - component: {fileID: 218683041979042107}
+  - component: {fileID: 5156813350850579752}
   m_Layer: 0
   m_Name: Keypad
   m_TagString: Untagged
@@ -1130,6 +1243,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5156813350850579752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7823549672103436432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 796c43b668400594a8cab7438b69f4f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Keypad
+  code: 12345
+  input: 
+  raycastManager: {fileID: 0}
 --- !u!1 &8667437115546480578
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,9 +1270,10 @@ GameObject:
   - component: {fileID: 5337554356060007127}
   - component: {fileID: 6802927216478475199}
   - component: {fileID: 6317624743032697611}
+  - component: {fileID: 7273017027428696554}
   m_Layer: 0
   m_Name: Button4
-  m_TagString: Untagged
+  m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1242,3 +1371,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7273017027428696554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8667437115546480578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
+  number: 52

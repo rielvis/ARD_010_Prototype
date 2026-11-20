@@ -1331,6 +1331,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PuzzleRoot
       objectReference: {fileID: 0}
+    - target: {fileID: 1336440642312419691, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+      propertyPath: raycastManager
+      value: 
+      objectReference: {fileID: 1827886100}
     - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1374,7 +1378,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1404127838432259501, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8008997968438141625, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
 --- !u!1 &1054999229
 GameObject:

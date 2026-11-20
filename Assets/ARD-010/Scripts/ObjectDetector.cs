@@ -8,6 +8,7 @@ public class ObjectDetector : MonoBehaviour
 {
     public ARRaycastManager raycastManager;
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +17,11 @@ public class ObjectDetector : MonoBehaviour
 
     // Update is called once per frame
     void Update()
+    {
+        
+    }
+    
+    void ObjectDetection()
     {
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
 
