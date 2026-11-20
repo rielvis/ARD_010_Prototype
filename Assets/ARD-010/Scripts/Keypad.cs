@@ -8,6 +8,9 @@ public class Keypad : MonoBehaviour
 {
     [SerializeField] private string code;
     public string input;
+    public bool isLocked;
+
+    public GameManager gameManager;
 
     public ARRaycastManager raycastManager;
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
@@ -15,7 +18,7 @@ public class Keypad : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        isLocked = true;
     }
 
     // Update is called once per frame
@@ -26,17 +29,21 @@ public class Keypad : MonoBehaviour
         /// If the inputted sequence matches the code, the keypad unlocks
         /// Else, the input resets and the code is wrong
         
-        if (input.Length >= code.Length)
+        if (input.Length >= code.Length & isLocked == true)
         {
             if (input == code)
             {
                 Debug.Log("Correct code!");
                 input = "";
+                isLocked = false;
+
+                gameManager.SetGSEnd();
             }
             else
             {
                 Debug.Log("Wrong code!");
                 input = "";
+                isLocked = true;
             }
         }
     }
