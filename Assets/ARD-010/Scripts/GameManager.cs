@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState {Start, Setting, Pass, OutOfBounds, Playing, End}
+    public enum GameState {Start, Setting, Pass, Playing, End}
     public GameState gameState;
     public GameState previousGameState;
     public enum PlayerTurn {PlayerA, PlayerB}
@@ -15,10 +15,13 @@ public class GameManager : MonoBehaviour
 
     [Header("Player")]
     public Transform playerTransform;
+    public bool playerPassButtonOn;
 
     [Header("Puzzle")]
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
+    public GameObject sideA;
+    public GameObject sideB;
 
     [Header("Input")]
     public InputActionAsset InputActions;
@@ -48,7 +51,6 @@ public class GameManager : MonoBehaviour
         debugButton = InputSystem.actions.FindAction("Debug");
 
         SetGSStart();
-        
     }
 
     // Update is called once per frame
@@ -76,41 +78,42 @@ public class GameManager : MonoBehaviour
         if (gameState != GameState.Pass)
         {
             SetGameState(GameState.Pass);
-        
-            // Switch player turn during pass
-            // if (playerTurn == PlayerTurn.PlayerA)
-            // {
-            //     playerTurn = PlayerTurn.PlayerB;
-            // }
-            // else if (playerTurn == PlayerTurn.PlayerB)
-            // {
-            //     playerTurn = PlayerTurn.PlayerA;
-            // }
             playerTurn = playerTurn == PlayerTurn.PlayerB ? PlayerTurn.PlayerA : PlayerTurn.PlayerB;
 
         }
         else if (gameState == GameState.Pass)
         {
             // Return to playing
-            SetGameState(GameState.Playing);
+            SetGSPlaying();
         }
     }
     public void SetGSPlaying()
     {
         SetGameState(GameState.Playing);
         puzzleRootInstance = GameObject.Find("PuzzleRoot(Clone)");
+        sideA = puzzleRootInstance.transform.Find("SideA").gameObject;
+        sideB = puzzleRootInstance.transform.Find("SideB").gameObject;
+
+        if (playerTurn == PlayerTurn.PlayerA)
+        {
+            Debug.Log("Activating Side A");
+            sideB.gameObject.SetActive(false);
+            sideA.gameObject.SetActive(true);
+        }
+        
+        if (playerTurn == PlayerTurn.PlayerB)
+        {
+            Debug.Log("Activating Side B");
+            sideB.gameObject.SetActive(true);
+            sideA.gameObject.SetActive(false);
+        }
+        
     }
 
     public void SetGSEnd()
     {
         SetGameState(GameState.End);
         Destroy(puzzleRootInstance);
-    }
-
-    public void SetGSOutOfBounds()
-    {
-        SetGameState(GameState.OutOfBounds);
-        Debug.Log("Player is out of bounds!");
     }
 
     // public void ShowUI()
@@ -185,6 +188,8 @@ public class GameManager : MonoBehaviour
 
             bottomPanel.SetActive(true);
             bpPassButton.SetActive(true);
+            bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = "CONFIRM PASS";
+            
             bpBeginButton.SetActive(false);
             bpRestartButton.SetActive(false);
         }
@@ -200,9 +205,12 @@ public class GameManager : MonoBehaviour
             playerLetter.text = playerTurn == PlayerTurn.PlayerA ? "A" : "B";
 
             centrePanel.SetActive(false);
+                // Consider some pop up text reminding you of what to do
 
             bottomPanel.SetActive(true);
             bpPassButton.SetActive(true);
+            bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = playerTurn == PlayerTurn.PlayerA ? "PASS TO PLAYER A" : "PASS TO PLAYER B";
+            
             bpBeginButton.SetActive(false);
             bpRestartButton.SetActive(false);
         }

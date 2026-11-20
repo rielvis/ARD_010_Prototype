@@ -37,7 +37,7 @@ public class InteractionManager : MonoBehaviour
         if (gameManager.gameState == GameManager.GameState.Setting)
         {
             PlacePuzzle();
-            GetPuzzle();
+            //GetPuzzle();
         }
     }
 
@@ -62,6 +62,8 @@ public class InteractionManager : MonoBehaviour
             // Instantiate a puzzle root at the hitPose.position and rotation
             Instantiate(puzzleRootPrefab, hitPose.position, rotation);
         }
+
+        GetPuzzle();
     }
 
     void GetPuzzle()
