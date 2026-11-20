@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
@@ -10,6 +11,7 @@ public class Keypad : MonoBehaviour
     [SerializeField] private string code;
     public string input;
     public bool isLocked;
+    public TMP_Text codeHint;
 
     [Header("Managers")]
     public GameManager gameManager;
@@ -33,6 +35,8 @@ public class Keypad : MonoBehaviour
         isLocked = true;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
+
+        RandomiseCode();
     }
 
     // Update is called once per frame
@@ -122,5 +126,16 @@ public class Keypad : MonoBehaviour
         {
             light5.material = yellowLight;
         }
+    }
+
+    void RandomiseCode()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            code += Random.Range(1, 10).ToString();
+        }
+        Debug.Log(code);
+
+        codeHint.text = code;
     }
 }

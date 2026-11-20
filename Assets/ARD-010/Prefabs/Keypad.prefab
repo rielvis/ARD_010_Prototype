@@ -1820,9 +1820,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796c43b668400594a8cab7438b69f4f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Keypad
-  code: 12345
+  code: 
   input: 
   isLocked: 0
+  codeHint: {fileID: 0}
   gameManager: {fileID: 0}
   raycastManager: {fileID: 0}
   light1: {fileID: 847028769119303784}

@@ -339,7 +339,7 @@ GameObject:
   - component: {fileID: 1801473305508046494}
   - component: {fileID: 3728170250609051989}
   m_Layer: 0
-  m_Name: SideBText
+  m_Name: KeypadText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -828,6 +828,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5156813350850579752, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
+      propertyPath: codeHint
+      value: 
+      objectReference: {fileID: 3728170250609051989}
     - target: {fileID: 7823549672103436432, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
       propertyPath: m_Name
       value: Keypad
