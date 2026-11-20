@@ -555,6 +555,8 @@ MonoBehaviour:
   previousGameState: 0
   playerTurn: 0
   playerTransform: {fileID: 1993373000}
+  puzzleRootInstance: {fileID: 0}
+  puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   InputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   headerPanel: {fileID: 745441386}
   headerText: {fileID: 1176220214}
@@ -1319,73 +1321,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1035332009}
   m_CullTransparentMesh: 1
---- !u!1001 &1037686139
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_Name
-      value: PuzzleRoot
-      objectReference: {fileID: 0}
-    - target: {fileID: 1336440642312419691, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: raycastManager
-      value: 
-      objectReference: {fileID: 1827886100}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1404127838432259501, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 8008997968438141625, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-  m_SourcePrefab: {fileID: 100100000, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
 --- !u!1 &1054999229
 GameObject:
   m_ObjectHideFlags: 0
@@ -1434,7 +1369,8 @@ MonoBehaviour:
   planeManager: {fileID: 1827886101}
   anchorManager: {fileID: 1827886099}
   gameManager: {fileID: 367922892}
-  puzzleRoot: {fileID: 1272727148}
+  puzzleRootInstance: {fileID: 0}
+  puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}
 --- !u!1 &1176220212
 GameObject:
@@ -1573,11 +1509,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1176220212}
   m_CullTransparentMesh: 1
---- !u!4 &1272727148 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6584990552571487272, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
-  m_PrefabInstance: {fileID: 1037686139}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1346544057
 GameObject:
   m_ObjectHideFlags: 0
@@ -2724,4 +2655,3 @@ SceneRoots:
   - {fileID: 1054999231}
   - {fileID: 367922891}
   - {fileID: 163585520}
-  - {fileID: 1037686139}

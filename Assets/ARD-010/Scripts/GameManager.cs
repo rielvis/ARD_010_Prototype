@@ -16,6 +16,10 @@ public class GameManager : MonoBehaviour
     [Header("Player")]
     public Transform playerTransform;
 
+    [Header("Puzzle")]
+    public GameObject puzzleRootInstance;
+    public GameObject puzzleRootPrefab;
+
     [Header("Input")]
     public InputActionAsset InputActions;
     private InputAction debugButton;
@@ -94,11 +98,13 @@ public class GameManager : MonoBehaviour
     public void SetGSPlaying()
     {
         SetGameState(GameState.Playing);
+        puzzleRootInstance = GameObject.Find("PuzzleRoot(Clone)");
     }
 
     public void SetGSEnd()
     {
         SetGameState(GameState.End);
+        Destroy(puzzleRootInstance);
     }
 
     public void SetGSOutOfBounds()

@@ -19,6 +19,8 @@ public class Keypad : MonoBehaviour
     void Start()
     {
         isLocked = true;
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
     }
 
     // Update is called once per frame

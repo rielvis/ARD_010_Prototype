@@ -16,7 +16,8 @@ public class InteractionManager : MonoBehaviour
     public GameManager gameManager;
 
     [Header("Puzzle Root")]
-    public Transform puzzleRoot;
+    public GameObject puzzleRootInstance;
+    public GameObject puzzleRootPrefab;
 
     [Header("Player")]
     public Transform playerTransform;
@@ -27,23 +28,24 @@ public class InteractionManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        puzzleRoot.gameObject.SetActive(false);
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        // Pointer means a touchscreen on the phone, or the mouse in the Editor.
-        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
-        
         if (gameManager.gameState == GameManager.GameState.Setting)
         {
             PlacePuzzle();
+            GetPuzzle();
         }
     }
 
     void PlacePuzzle()
     {
+        // Pointer means a touchscreen on the phone, or the mouse in the Editor.
+        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
+
         Vector2 screenPosition = Pointer.current.position.ReadValue();
         // Fire a ray from the sccreen into the "real world". Did it hit a detected surface?
         if (raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneWithinPolygon))
@@ -53,14 +55,20 @@ public class InteractionManager : MonoBehaviour
             forward.y = 0f;
 
             Quaternion rotation = Quaternion.LookRotation(forward);
-            puzzleRoot.SetPositionAndRotation(hitPose.position, rotation);
-            puzzleRoot.gameObject.SetActive(true);
-        }
 
-        if (puzzleRoot.gameObject.activeInHierarchy)
-        {
-            gameManager.SetGSPlaying();
+            // puzzleRoot.SetPositionAndRotation(hitPose.position, rotation);
+            // puzzleRoot.gameObject.SetActive(true);
+
+            // Instantiate a puzzle root at the hitPose.position and rotation
+            Instantiate(puzzleRootPrefab, hitPose.position, rotation);
         }
+    }
+
+    void GetPuzzle()
+    {   
+        puzzleRootInstance = GameObject.Find("PuzzleRoot(Clone)");
+
+        if (puzzleRootInstance != null) gameManager.SetGSPlaying();
     }
 
     void PickUpObject()
