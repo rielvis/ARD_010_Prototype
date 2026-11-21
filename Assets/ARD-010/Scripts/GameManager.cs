@@ -96,14 +96,14 @@ public class GameManager : MonoBehaviour
 
         if (playerTurn == PlayerTurn.PlayerA)
         {
-            Debug.Log("Activating Side A");
+            //Debug.Log("Activating Side A");
             sideB.gameObject.SetActive(false);
             sideA.gameObject.SetActive(true);
         }
         
         if (playerTurn == PlayerTurn.PlayerB)
         {
-            Debug.Log("Activating Side B");
+            //Debug.Log("Activating Side B");
             sideB.gameObject.SetActive(true);
             sideA.gameObject.SetActive(false);
         }
@@ -209,7 +209,7 @@ public class GameManager : MonoBehaviour
 
             bottomPanel.SetActive(true);
             bpPassButton.SetActive(true);
-            bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = playerTurn == PlayerTurn.PlayerA ? "PASS TO PLAYER A" : "PASS TO PLAYER B";
+            bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = playerTurn == PlayerTurn.PlayerA ? "PASS TO PLAYER B" : "PASS TO PLAYER A";
             
             bpBeginButton.SetActive(false);
             bpRestartButton.SetActive(false);
