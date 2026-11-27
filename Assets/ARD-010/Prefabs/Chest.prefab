@@ -240,7 +240,7 @@ GameObject:
   - component: {fileID: 4579896149770848916}
   - component: {fileID: 2011780494599522181}
   - component: {fileID: 3826005621401472522}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tile1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -480,7 +480,7 @@ GameObject:
   - component: {fileID: 6951084162921212632}
   - component: {fileID: 6126108566173689755}
   - component: {fileID: 6295468139143465779}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tile2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -816,7 +816,7 @@ GameObject:
   - component: {fileID: 3233962977948230386}
   - component: {fileID: 8839061533417192608}
   - component: {fileID: 4116377631638680449}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tile3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

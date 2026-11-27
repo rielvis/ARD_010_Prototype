@@ -36,7 +36,7 @@ public class Keypad : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
 
-        RandomiseCode();
+        RandomiseCode(); //also being run when the code is revealed...
     }
 
     // Update is called once per frame
@@ -128,7 +128,7 @@ public class Keypad : MonoBehaviour
         }
     }
 
-    void RandomiseCode()
+    public void RandomiseCode()
     {
         for (int i = 0; i < 5; i++)
         {

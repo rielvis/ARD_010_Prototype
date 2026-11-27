@@ -7,6 +7,7 @@ using UnityEngine.XR.ARSubsystems;
 public class Codebox : MonoBehaviour
 {
     public GameObject keypadCodeHint;
+    public Keypad keypad;
 
     [Header("Managers")]
     public InventoryManager inventoryManager;
@@ -41,6 +42,7 @@ public class Codebox : MonoBehaviour
             if (hit.collider.name == "Codebox" && inventoryManager.hasCodeboxKey == true)
             {
                 keypadCodeHint.SetActive(true);
+                keypad.RandomiseCode();
             }
         }
     }
