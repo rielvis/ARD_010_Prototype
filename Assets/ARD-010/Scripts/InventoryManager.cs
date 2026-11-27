@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class InventoryManager : MonoBehaviour
+{
+    /// <summary>
+    /// Keeps track of what items we have in our inventory
+    /// Because it is a set number of items, I'll use booleans to track whether we have something or not.
+    /// </summary>
+    
+    public bool hasCodeboxKey;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
