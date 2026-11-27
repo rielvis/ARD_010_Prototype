@@ -352,6 +352,7 @@ GameObject:
   - component: {fileID: 1782449267240609468}
   - component: {fileID: 6278442382931423725}
   - component: {fileID: 8308031777554117411}
+  - component: {fileID: 7217659178805026337}
   m_Layer: 0
   m_Name: Chest
   m_TagString: Untagged
@@ -455,6 +456,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7217659178805026337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2686582557214896434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0fa74d95436604db11e029648f2c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestController
 --- !u!1 &2771612494999757467
 GameObject:
   m_ObjectHideFlags: 0

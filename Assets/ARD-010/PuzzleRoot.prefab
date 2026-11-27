@@ -932,7 +932,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2686582557214896434, guid: cb1e0a4c014c29e4e80ba3a44c3f69ad, type: 3}
       propertyPath: m_Name
-      value: ChestA
+      value: Chest
       objectReference: {fileID: 0}
     - target: {fileID: 6300893616692766934, guid: cb1e0a4c014c29e4e80ba3a44c3f69ad, type: 3}
       propertyPath: m_LocalScale.x
