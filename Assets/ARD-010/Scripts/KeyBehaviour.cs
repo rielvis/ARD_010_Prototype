@@ -20,7 +20,7 @@ public class KeyBehaviour : MonoBehaviour
         if (other.name == "Codebox")
         {
             keypadCodeHint.SetActive(true);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }

@@ -34,21 +34,13 @@ public class Keypad : MonoBehaviour
     public Material greenLight;
     public Material yellowLight;
 
-
-    void Awake()
-    {
-        isLocked = true;
-        RandomiseCode(); //also being run when the code is revealed...
-    }
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        isLocked = true;
+        RandomiseCode(); //also being run when the code is revealed...
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
-
-        
     }
 
     // Update is called once per frame
@@ -67,6 +59,11 @@ public class Keypad : MonoBehaviour
                 Debug.Log("Correct code!");
                 input = "";
                 isLocked = false;
+
+                if (isNumberCode)
+                {
+                    gameManager.SetGSEnd();
+                }
             }
             else
             {

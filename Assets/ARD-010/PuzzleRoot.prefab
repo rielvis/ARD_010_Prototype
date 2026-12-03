@@ -1234,6 +1234,17 @@ PrefabInstance:
       addedObject: {fileID: 2444345042579831525}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cb1e0a4c014c29e4e80ba3a44c3f69ad, type: 3}
+--- !u!114 &2059077922343945705 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1401757617137086022, guid: cb1e0a4c014c29e4e80ba3a44c3f69ad, type: 3}
+  m_PrefabInstance: {fileID: 1145985054049987503}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0fa74d95436604db11e029648f2c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestController
 --- !u!4 &7222288519204348241 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7772617508279864062, guid: cb1e0a4c014c29e4e80ba3a44c3f69ad, type: 3}
@@ -1385,9 +1396,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5156813350850579752, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
+      propertyPath: chest
+      value: 
+      objectReference: {fileID: 2059077922343945705}
+    - target: {fileID: 5156813350850579752, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
       propertyPath: codeHint
       value: 
       objectReference: {fileID: 3728170250609051989}
+    - target: {fileID: 5156813350850579752, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
+      propertyPath: isNumberCode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7823549672103436432, guid: 2cda2711982f5c34693fa92af08d2a90, type: 3}
       propertyPath: m_Name
       value: NumberKeypad
