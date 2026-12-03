@@ -1414,6 +1414,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Key
       objectReference: {fileID: 0}
+    - target: {fileID: 8254399372657255633, guid: f4ad39b85cbb49949b2f47b22ab3cdf5, type: 3}
+      propertyPath: keypadCodeHint
+      value: 
+      objectReference: {fileID: 8008997968438141625}
     - target: {fileID: 8822310327742504849, guid: f4ad39b85cbb49949b2f47b22ab3cdf5, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.09999999
