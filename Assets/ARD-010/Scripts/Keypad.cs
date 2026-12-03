@@ -8,12 +8,15 @@ using UnityEngine.XR.ARSubsystems;
 public class Keypad : MonoBehaviour
 {
     [Header("Keypad Variables")]
-    [SerializeField] public string[] wordCodes = {"badge", "beach", "decaf"};
+    [SerializeField] private string[] wordCodes = {"badge", "beach", "decaf"};
     [SerializeField] private bool isNumberCode;
     [SerializeField] private string code;
     public string input;
     public bool isLocked;
     public TMP_Text codeHint;
+
+    [Header("Other")]
+    public ChestController chest;
 
     [Header("Managers")]
     public GameManager gameManager;
@@ -31,14 +34,21 @@ public class Keypad : MonoBehaviour
     public Material greenLight;
     public Material yellowLight;
 
+
+    void Awake()
+    {
+        isLocked = true;
+        RandomiseCode(); //also being run when the code is revealed...
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        isLocked = true;
+        
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
 
-        RandomiseCode(); //also being run when the code is revealed...
+        
     }
 
     // Update is called once per frame
@@ -57,8 +67,6 @@ public class Keypad : MonoBehaviour
                 Debug.Log("Correct code!");
                 input = "";
                 isLocked = false;
-
-                gameManager.SetGSEnd();
             }
             else
             {

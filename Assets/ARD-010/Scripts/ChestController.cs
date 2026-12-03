@@ -12,21 +12,40 @@ public class ChestController : MonoBehaviour
     ///     checking the puzzle is in the correct position, 
     ///     and opening the chest when it is correct
     /// </summary>
+    /// 
+    
+    public Keypad wordKeypad;
+    public GameObject codeboxKey;
+    
 
     [Header("Managers")]
     public ARRaycastManager raycastManager;
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
+
+    [Header("Unlock Light")]
+    [SerializeField] private Renderer chestUnlockLight;
+    public Material noLight;
+    public Material greenLight;
+    public Material yellowLight;
+    public Material redLight;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (wordKeypad.isLocked)
+        {
+            chestUnlockLight.material = noLight;
+        }
+        else
+        {
+            chestUnlockLight.material = greenLight;
+            codeboxKey.SetActive(true);
+        }
     }
 }
