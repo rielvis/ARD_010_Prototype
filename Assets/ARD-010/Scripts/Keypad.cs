@@ -8,6 +8,8 @@ using UnityEngine.XR.ARSubsystems;
 public class Keypad : MonoBehaviour
 {
     [Header("Keypad Variables")]
+    [SerializeField] public string[] wordCodes = {"badge", "beach", "decaf"};
+    [SerializeField] private bool isNumberCode;
     [SerializeField] private string code;
     public string input;
     public bool isLocked;
@@ -78,7 +80,7 @@ public class Keypad : MonoBehaviour
         {
             Debug.Log($"Hit: {hit.collider.gameObject.name}");
             if (hit.collider.gameObject.tag == "Button")
-                input += hit.collider.gameObject.GetComponent<KeypadButton>().number;
+                input += hit.collider.gameObject.GetComponent<KeypadButton>().character;
                 Debug.Log(input);
         }
     }
@@ -130,12 +132,18 @@ public class Keypad : MonoBehaviour
 
     public void RandomiseCode()
     {
-        for (int i = 0; i < 5; i++)
+        if (isNumberCode)
         {
-            code += Random.Range(1, 10).ToString();
+            for (int i = 0; i < 5; i++)
+            {
+                code += Random.Range(1, 10).ToString();
+            }
+            Debug.Log(code);
+            codeHint.text = code;
         }
-        Debug.Log(code);
-
-        codeHint.text = code;
+        else
+        {
+            code += wordCodes[Random.Range(0, 3)];
+        }
     }
 }

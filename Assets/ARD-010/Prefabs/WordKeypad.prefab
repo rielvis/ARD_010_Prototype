@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5712775855817579438}
   - component: {fileID: 6811730315432025959}
   m_Layer: 0
-  m_Name: Button1
+  m_Name: ButtonA
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a052aa092b373b4408290016fe3e73e0, type: 2}
+  - {fileID: 2100000, guid: 15581d021e46c5347bcb81556a547270, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 49
+  character: 97
 --- !u!1 &1048064648567994224
 GameObject:
   m_ObjectHideFlags: 0
@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 8449201378918952299}
   - component: {fileID: 4254334374155327279}
   m_Layer: 0
-  m_Name: Button9
+  m_Name: ButtonI
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -194,7 +194,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2b0b306f39aab364aa0d46d9384d3a8e, type: 2}
+  - {fileID: 2100000, guid: f3bd55e581f387143ae3c9f6de85f8fd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -251,7 +251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 57
+  character: 105
 --- !u!1 &1597317729053609403
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,7 +714,7 @@ GameObject:
   - component: {fileID: 5769699060543526352}
   - component: {fileID: 2415271142711645727}
   m_Layer: 0
-  m_Name: Button8
+  m_Name: ButtonH
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -768,7 +768,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 892428223076df2478bc92ec4fba3874, type: 2}
+  - {fileID: 2100000, guid: 94ddd0b6c7b5bb346afb2e46f3f84ac5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -825,7 +825,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 56
+  character: 104
 --- !u!1 &3195707571942792516
 GameObject:
   m_ObjectHideFlags: 0
@@ -840,7 +840,7 @@ GameObject:
   - component: {fileID: 1675246566727242047}
   - component: {fileID: 2704698883274989063}
   m_Layer: 0
-  m_Name: Button6
+  m_Name: ButtonF
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -894,7 +894,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cb1cb55a50939cb4387d0d25c83ea254, type: 2}
+  - {fileID: 2100000, guid: ef4ee2695e146ab42ae2ae5797d1cc50, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -951,7 +951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 54
+  character: 102
 --- !u!1 &4496369095566720164
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,7 +1083,7 @@ GameObject:
   - component: {fileID: 898589564384929498}
   - component: {fileID: 7789514616880823878}
   m_Layer: 0
-  m_Name: Button3
+  m_Name: ButtonC
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1137,7 +1137,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5f1133942d5cf40498b70cb9c98d0187, type: 2}
+  - {fileID: 2100000, guid: db481a79b05a1d74ca79ff9944eff256, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1194,7 +1194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 51
+  character: 99
 --- !u!1 &5196206039493405713
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,7 +1321,7 @@ GameObject:
   - component: {fileID: 2800703489167649936}
   - component: {fileID: 4757802847226692583}
   m_Layer: 0
-  m_Name: Button7
+  m_Name: ButtonG
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1375,7 +1375,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5cd714b9ea9b0804fadcd0c56df3aa4f, type: 2}
+  - {fileID: 2100000, guid: 8136fbf022a461f46a0a62304cac8c07, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 55
+  character: 103
 --- !u!1 &7146563521704088510
 GameObject:
   m_ObjectHideFlags: 0
@@ -1447,7 +1447,7 @@ GameObject:
   - component: {fileID: 1188167491780174976}
   - component: {fileID: 7938106463177086088}
   m_Layer: 0
-  m_Name: Button5
+  m_Name: ButtonE
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1501,7 +1501,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 68ef5cd194185284abdc1503fb084879, type: 2}
+  - {fileID: 2100000, guid: 3b9bbb49048af844babca273145c85c1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1558,7 +1558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 53
+  character: 101
 --- !u!1 &7390142428653271119
 GameObject:
   m_ObjectHideFlags: 0
@@ -1573,7 +1573,7 @@ GameObject:
   - component: {fileID: 5296172154446324307}
   - component: {fileID: 379386813372649917}
   m_Layer: 0
-  m_Name: Button2
+  m_Name: ButtonB
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1627,7 +1627,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f4a453af116796c41a4ba2df27e47346, type: 2}
+  - {fileID: 2100000, guid: f367353395d9d5e48a828d2c35d98f95, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1684,7 +1684,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 50
+  character: 98
 --- !u!1 &7823549672103436432
 GameObject:
   m_ObjectHideFlags: 0
@@ -1820,6 +1820,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796c43b668400594a8cab7438b69f4f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Keypad
+  wordCodes:
+  - badge
+  - beach
+  - decaf
+  isNumberCode: 0
   code: 
   input: 
   isLocked: 0
@@ -1848,7 +1853,7 @@ GameObject:
   - component: {fileID: 6317624743032697611}
   - component: {fileID: 7273017027428696554}
   m_Layer: 0
-  m_Name: Button4
+  m_Name: ButtonD
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1902,7 +1907,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: abaaf5019f8067642a7d4f0630d5feb1, type: 2}
+  - {fileID: 2100000, guid: e9e2b964d1e798b41a0332ca48f815ee, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1959,4 +1964,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0498517ae52137a4f9e2ae2a3410b89e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeypadButton
-  number: 52
+  character: 100
