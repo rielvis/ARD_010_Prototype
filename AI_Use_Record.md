@@ -33,11 +33,11 @@
 ### *Coding Assistance*
 #### Q: I have a GameObject called "Wall" that is a 3D cube. I want to be able to tap on it through the screen and detect it that way.
 - *Produced the following code example that I referred to for [ObjectDetector.cs]():*
-  ```
-  using UnityEngine;
+    ```
+    using UnityEngine;
 
-  public class TapDetector : MonoBehaviour
-  {
+    public class TapDetector : MonoBehaviour
+    {
       void Update()
       {
           if (Input.touchCount == 0)
@@ -60,5 +60,32 @@
               }
           }
       }
-  }
-    ``
+    }
+    ```
+
+#### Q: I have a 3D object in unity that I want to keep in front of the camera. I also want it to rotate with the camera. How do?
+- *Making the key a child of the main camera was suggested as the easiest option.*
+- *The following code was produced as another solution with GameObject parenting:*
+    ```
+    using UnityEngine;
+
+    public class HeldItem : MonoBehaviour
+    {
+        public Camera cam;
+        public Vector3 offset = new Vector3(0.3f, -0.2f, 0.8f);
+
+        void LateUpdate()
+        {
+            transform.position = cam.transform.TransformPoint(offset);
+            transform.rotation = cam.transform.rotation;
+        }
+    }
+    ```
+- *Upon asking how to make the held item a child of the camera in code, it suggested the following code:*
+    ```
+    Camera cam = Camera.main;
+
+    transform.SetParent(cam.transform);
+    transform.localPosition = new Vector3(0.3f, -0.2f, 0.8f);
+    transform.localRotation = Quaternion.identity;
+    ```

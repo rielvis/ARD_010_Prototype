@@ -16,6 +16,8 @@ public class ChestController : MonoBehaviour
     
     public Keypad wordKeypad;
     public GameObject codeboxKey;
+    public bool isLocked;
+    public GameObject lid;
     
 
     [Header("Managers")]
@@ -40,11 +42,14 @@ public class ChestController : MonoBehaviour
     {
         if (wordKeypad.isLocked)
         {
+            isLocked = true;
             chestUnlockLight.material = noLight;
         }
         else
         {
+            isLocked = false;
             chestUnlockLight.material = greenLight;
+            lid.tag = "Pickupable";
             codeboxKey.SetActive(true);
         }
     }

@@ -5,11 +5,12 @@ TagManager:
   serializedVersion: 3
   tags:
   - Button
+  - Pickupable
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Draggable
+  - Pickupable
   - Water
   - UI
   - 

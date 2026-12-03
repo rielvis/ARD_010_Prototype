@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     public GameObject bottomPanel;
     public GameObject bpBeginButton;
     public GameObject bpPassButton;
+    public GameObject bpThrowButton;
     public GameObject bpRestartButton;
 
     [Header("Game Colours")]
@@ -158,6 +159,7 @@ public class GameManager : MonoBehaviour
             bottomPanel.SetActive(true);
             bpBeginButton.SetActive(true);
             bpPassButton.SetActive(false);
+            bpThrowButton.SetActive(false);
             bpRestartButton.SetActive(false);
         }
         else if (gameState == GameState.Setting)
@@ -189,6 +191,8 @@ public class GameManager : MonoBehaviour
             bottomPanel.SetActive(true);
             bpPassButton.SetActive(true);
             bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = "CONFIRM PASS";
+
+            bpThrowButton.SetActive(false);
             
             bpBeginButton.SetActive(false);
             bpRestartButton.SetActive(false);
@@ -211,6 +215,8 @@ public class GameManager : MonoBehaviour
             bpPassButton.SetActive(true);
             bpPassButton.transform.Find("PassButtonText").GetComponent<TMP_Text>().text = playerTurn == PlayerTurn.PlayerA ? "PASS TO PLAYER B" : "PASS TO PLAYER A";
             
+            bpThrowButton.SetActive(true);
+
             bpBeginButton.SetActive(false);
             bpRestartButton.SetActive(false);
         }
