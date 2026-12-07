@@ -4,12 +4,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-public class InteractionManager : MonoBehaviour
+public class XRManager : MonoBehaviour
 {
     [Header("AR Managers on XR Origin")]
-    public ARRaycastManager raycastManager;
     public ARPlaneManager planeManager;
     public ARAnchorManager anchorManager;
+    public ARRaycastManager raycastManager;
+    private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
     [Header("Game Manager")]
     public GameManager gameManager;
@@ -28,9 +29,7 @@ public class InteractionManager : MonoBehaviour
     [Header("Other")]
     public GameObject chest;
 
-    // The raycast writes its results into this list.
-    readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,20 +39,40 @@ public class InteractionManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (gameManager.gameState == GameManager.GameState.Setting)
+        switch (gameManager.gameState)
         {
-            PlacePuzzle();
+            case GameManager.GameState.Start: Update_GSStart(); break;
+            case GameManager.GameState.Setting: Update_GSSetting(); break;
+            case GameManager.GameState.Playing: Update_GSPlaying(); break;
+            case GameManager.GameState.Pass: Update_GSPass(); break;
+            case GameManager.GameState.End: Update_GSEnd(); break;
         }
-
-        if (gameManager.gameState == GameManager.GameState.Playing)
-        {
-            PickupObject();
-            if (heldItem != null) HoldObject();
-        }
-
+    }
+    private void Update_GSStart()
+    {
+        
+    }
+    private void Update_GSSetting()
+    {
+        PlacePuzzle();
+        if (puzzleRootInstance != null) gameManager.SetGSPlaying();
+    }
+    private void Update_GSPlaying()
+    {
+        PickupObject();
+        if (heldItem != null) HoldObject();
+    }
+    private void Update_GSPass()
+    {
+        
+    }
+    private void Update_GSEnd()
+    {
+        
     }
 
-    void PlacePuzzle()
+
+    async void PlacePuzzle()
     {
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
@@ -63,25 +82,20 @@ public class InteractionManager : MonoBehaviour
         // Fire a ray from the sccreen into the "real world". Did it hit a detected surface?
         if (raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneWithinPolygon))
         {
+            // Get the pose of the first plane we hit and create an anchor at that pose
             Pose hitPose = hits[0].pose;
+            var result = await anchorManager.TryAddAnchorAsync(hitPose);
+            if (!result.status.IsSuccess()) return;
+            ARAnchor anchor = result.value;
+
+            // Get the direction the player is facing
             Vector3 forward = playerTransform.forward;
             forward.y = 0f;
-
             Quaternion rotation = Quaternion.LookRotation(forward);
 
-            // puzzleRoot.SetPositionAndRotation(hitPose.position, rotation);
-            // puzzleRoot.gameObject.SetActive(true);
-
-            // Instantiate a puzzle root at the hitPose.position and rotation
-            Instantiate(puzzleRootPrefab, hitPose.position, rotation);
-            GetPuzzle();
+            // Instantiate the puzzle and set it to a variable in the game manager
+            puzzleRootInstance = Instantiate(puzzleRootPrefab, anchor.transform.position, rotation, anchor.transform);
         }
-    }
-
-    void GetPuzzle()
-    {   
-        puzzleRootInstance = GameObject.Find("PuzzleRoot(Clone)");
-        if (puzzleRootInstance != null) gameManager.SetGSPlaying();
     }
 
     void PickupObject()

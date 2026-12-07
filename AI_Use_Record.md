@@ -89,3 +89,11 @@
     transform.localPosition = new Vector3(0.3f, -0.2f, 0.8f);
     transform.localRotation = Quaternion.identity;
     ```
+
+#### Q: I have an AR prototype in Unity 6. It has an XR Origin with a plane manager, raycast manager, and anchor manager. In the game, you track the surrounding area and tap to place an object, using a raycast from the camera, to place it on the floor. I am not implementing anchors yet, but I need to. Can you please walk me through implementing that?
+- *First, the way anchors work and why we use them was explained.*
+- *Second, it essentially compared my assumed set up against a similar implementation (no code, just explainers) but with anchors.*
+- *It then explained the purpose of each of the managers.*
+- *Finally, it walked through how the placement process would go, step-by-step, when using anchors.*
+##### Q: Can you show me how that would look in C# code?
+  - *Produced an example script for placing objects using anchors. Not copied, but referenced when implementing anchors.*
