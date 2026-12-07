@@ -1469,7 +1469,7 @@ GameObject:
   - component: {fileID: 1054999231}
   - component: {fileID: 1054999232}
   m_Layer: 0
-  m_Name: InteractionManager
+  m_Name: XRManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1502,9 +1502,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d9b04d7ea22d404f9d6b1226f38d827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacementManager
-  raycastManager: {fileID: 1827886100}
   planeManager: {fileID: 1827886101}
   anchorManager: {fileID: 1827886099}
+  raycastManager: {fileID: 1827886100}
   gameManager: {fileID: 367922892}
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
