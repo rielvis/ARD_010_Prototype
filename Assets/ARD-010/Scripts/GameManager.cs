@@ -8,10 +8,13 @@ using UnityEngine.InputSystem;
 public class GameManager : MonoBehaviour
 {
     public enum GameState {Start, Setting, Pass, Playing, End}
+
+    [Header("Game Manager Variables")]
     public GameState gameState;
     public GameState previousGameState;
     public enum PlayerTurn {PlayerA, PlayerB}
     public PlayerTurn playerTurn;
+    public XRManager xrmanagers;
 
     [Header("Player")]
     public Transform playerTransform;
@@ -44,10 +47,19 @@ public class GameManager : MonoBehaviour
     public Color playerAColor;
     public Color playerBColor;
     public Color gameColor;
+
+    [Header("Held Items")]
+    public GameObject heldItem = null;
+    public bool isHoldingItem = false;
+    private float waitTimer;
+
+    [Header("Other")]
+    public GameObject chest;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
+        xrmanagers = GameObject.Find("XRManager").GetComponent<XRManager>();
         playerTransform = GameObject.Find("Main Camera").transform;
         debugButton = InputSystem.actions.FindAction("Debug");
 

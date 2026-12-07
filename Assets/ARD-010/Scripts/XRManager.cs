@@ -21,13 +21,6 @@ public class XRManager : MonoBehaviour
 
     [Header("Player")]
     public Transform playerTransform;
-    
-    [Header("Held Items")]
-    public GameObject heldItem = null;
-    public bool isHoldingItem = false;
-
-    [Header("Other")]
-    public GameObject chest;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -54,17 +47,18 @@ public class XRManager : MonoBehaviour
     }
     private void Update_GSSetting()
     {
-        PlacePuzzle();
+        PuzzlePlacement();
         if (puzzleRootInstance != null) gameManager.SetGSPlaying();
     }
     private void Update_GSPlaying()
     {
-        PickupObject();
-        if (heldItem != null) HoldObject();
+        
+        ObjectPickupping();
+        if (gameManager.heldItem != null) HoldObject();
     }
     private void Update_GSPass()
     {
-        
+        if (gameManager.heldItem != null) HoldObject();
     }
     private void Update_GSEnd()
     {
@@ -72,7 +66,7 @@ public class XRManager : MonoBehaviour
     }
 
 
-    async void PlacePuzzle()
+    async void PuzzlePlacement()
     {
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
@@ -93,12 +87,13 @@ public class XRManager : MonoBehaviour
             forward.y = 0f;
             Quaternion rotation = Quaternion.LookRotation(forward);
 
-            // Instantiate the puzzle and set it to a variable in the game manager
+            /// Instantiate the puzzle and set it to a variable in the game manager
+            /// ...everything above this can be used for any object placement
             puzzleRootInstance = Instantiate(puzzleRootPrefab, anchor.transform.position, rotation, anchor.transform);
         }
     }
 
-    void PickupObject()
+    void ObjectPickupping()
     {
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
 
@@ -110,8 +105,8 @@ public class XRManager : MonoBehaviour
             if (hit.collider.gameObject.tag == "Pickupable")
             {
                 // hit.collider.gameObject.transform = in front of the player
-                heldItem = hit.collider.gameObject;
-                isHoldingItem = true;
+                gameManager.heldItem = hit.collider.gameObject;
+                gameManager.isHoldingItem = true;
             }
         }
     }
@@ -120,20 +115,20 @@ public class XRManager : MonoBehaviour
     {
         Vector3 offset = new Vector3(0f, -0.2f, 0.8f);
 
-        if (isHoldingItem)
+        if (gameManager.isHoldingItem)
         {
-            heldItem.transform.SetParent(Camera.main.transform);
-            heldItem.transform.localPosition = offset;
-            heldItem.transform.localRotation = Quaternion.identity;
+            gameManager.heldItem.transform.SetParent(Camera.main.transform);
+            gameManager.heldItem.transform.localPosition = offset;
+            gameManager.heldItem.transform.localRotation = Quaternion.identity;
         }
     }
 
     public void DropObject()
     {
-        if (heldItem == null || !isHoldingItem) return;
-        heldItem.transform.SetParent(null);
-        heldItem = null;
-        isHoldingItem = false;
+        if (gameManager.heldItem == null || !gameManager.isHoldingItem) return;
+        gameManager.heldItem.transform.SetParent(null);
+        gameManager.heldItem = null;
+        gameManager.isHoldingItem = false;
     }
 
     // Function to check if the player swipes up and an object is held, then throws if all true
