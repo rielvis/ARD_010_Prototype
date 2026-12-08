@@ -127,6 +127,8 @@ public class XRManager : MonoBehaviour
         puzzleRootInstance.transform.SetPositionAndRotation(previewPose.position, previewPose.rotation);
         puzzleRootInstance.SetActive(true);
 
+        PuzzleIntersectsTrackedWall();
+
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame &&
             !PuzzleIntersectsTrackedWall())
@@ -150,10 +152,16 @@ public class XRManager : MonoBehaviour
 
             foreach (Renderer renderer in renderers)
             {
-                if (BoundsIntersectPlaneBoundary(renderer.bounds, plane)) return true;
+                if (BoundsIntersectPlaneBoundary(renderer.bounds, plane))
+                {
+                    gameManager.centrePanel.SetActive(true);
+                    gameManager.centreText.text = "Puzzle is intersecting with a wall.\n\nLook for another location...";
+                    return true;
+                } 
             }
         }
 
+        gameManager.centrePanel.SetActive(false);
         return false;
     }
 
