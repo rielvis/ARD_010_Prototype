@@ -90,6 +90,17 @@ public class XRManager : MonoBehaviour
         
     }
 
+/// <summary>
+/// Lines 104-370 were AI generated using Copilot Fusion Standard
+/// to instantiate a puzzle, set the transparency to half, and
+/// bind the puzzle to a camera raycast so the player can choose
+/// a placement location.
+/// 
+/// Before and when the player taps, it checks whether the puzzle is intersecting
+/// a tracked wall. If it is, it warns the player to avoid playing in a space that
+/// may be too small for the puzzle.
+/// </summary>
+
     void PuzzlePlacement()
     {
         if (puzzleIsPlaced || isPlacingPuzzle) return;
