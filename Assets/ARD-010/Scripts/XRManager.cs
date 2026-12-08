@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using Unity.Collections;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
@@ -127,10 +128,144 @@ public class XRManager : MonoBehaviour
         puzzleRootInstance.SetActive(true);
 
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
-        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame &&
+            !PuzzleIntersectsTrackedWall())
         {
             PlacePuzzleOnAnchor();
         }
+    }
+
+    bool PuzzleIntersectsTrackedWall()
+    {
+        Renderer[] renderers = puzzleRootInstance.GetComponentsInChildren<Renderer>(true);
+        if (renderers.Length == 0) return false;
+
+        foreach (ARPlane plane in planeManager.trackables)
+        {
+            if (plane.alignment != PlaneAlignment.Vertical ||
+                plane.trackingState != TrackingState.Tracking)
+            {
+                continue;
+            }
+
+            foreach (Renderer renderer in renderers)
+            {
+                if (BoundsIntersectPlaneBoundary(renderer.bounds, plane)) return true;
+            }
+        }
+
+        return false;
+    }
+
+    bool BoundsIntersectPlaneBoundary(Bounds bounds, ARPlane plane)
+    {
+        Vector3 min = new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
+        Vector3 max = new Vector3(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity);
+
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = bounds.center + new Vector3(
+                (i & 1) == 0 ? -bounds.extents.x : bounds.extents.x,
+                (i & 2) == 0 ? -bounds.extents.y : bounds.extents.y,
+                (i & 4) == 0 ? -bounds.extents.z : bounds.extents.z);
+            Vector3 planeSpaceCorner = plane.transform.InverseTransformPoint(corner);
+            min = Vector3.Min(min, planeSpaceCorner);
+            max = Vector3.Max(max, planeSpaceCorner);
+        }
+
+        const float planeTolerance = 0.02f;
+        if (min.y > planeTolerance || max.y < -planeTolerance) return false;
+
+        float minX = min.x;
+        float maxX = max.x;
+        float minZ = min.z;
+        float maxZ = max.z;
+        NativeArray<Vector2> boundary = plane.boundary;
+
+        if (boundary.Length < 3)
+        {
+            Vector2 centre = plane.centerInPlaneSpace;
+            Vector2 extents = plane.extents;
+            return RectanglesOverlap(
+                minX, minZ, maxX, maxZ,
+                centre.x - extents.x, centre.y - extents.y,
+                centre.x + extents.x, centre.y + extents.y);
+        }
+
+        for (int i = 0; i < boundary.Length; i++)
+        {
+            Vector2 point = boundary[i];
+            if (PointInRectangle(point, minX, minZ, maxX, maxZ)) return true;
+
+            Vector2 nextPoint = boundary[(i + 1) % boundary.Length];
+            if (SegmentIntersectsRectangle(point, nextPoint, minX, minZ, maxX, maxZ)) return true;
+        }
+
+        return PointInPolygon(new Vector2(minX, minZ), boundary)
+            || PointInPolygon(new Vector2(minX, maxZ), boundary)
+            || PointInPolygon(new Vector2(maxX, minZ), boundary)
+            || PointInPolygon(new Vector2(maxX, maxZ), boundary);
+    }
+
+    bool PointInRectangle(Vector2 point, float minX, float minY, float maxX, float maxY)
+    {
+        return point.x >= minX && point.x <= maxX && point.y >= minY && point.y <= maxY;
+    }
+
+    bool RectanglesOverlap(float minAX, float minAY, float maxAX, float maxAY,
+        float minBX, float minBY, float maxBX, float maxBY)
+    {
+        return minAX <= maxBX && maxAX >= minBX && minAY <= maxBY && maxAY >= minBY;
+    }
+
+    bool PointInPolygon(Vector2 point, NativeArray<Vector2> polygon)
+    {
+        bool inside = false;
+        for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
+        {
+            Vector2 current = polygon[i];
+            Vector2 previous = polygon[j];
+            if ((current.y > point.y) != (previous.y > point.y) &&
+                point.x < (previous.x - current.x) * (point.y - current.y) /
+                (previous.y - current.y) + current.x)
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
+    }
+
+    bool SegmentIntersectsRectangle(Vector2 start, Vector2 end,
+        float minX, float minY, float maxX, float maxY)
+    {
+        float tMin = 0f;
+        float tMax = 1f;
+        Vector2 direction = end - start;
+
+        return ClipSegment(-direction.x, start.x - minX, ref tMin, ref tMax)
+            && ClipSegment(direction.x, maxX - start.x, ref tMin, ref tMax)
+            && ClipSegment(-direction.y, start.y - minY, ref tMin, ref tMax)
+            && ClipSegment(direction.y, maxY - start.y, ref tMin, ref tMax);
+    }
+
+    bool ClipSegment(float p, float q, ref float tMin, ref float tMax)
+    {
+        if (Mathf.Abs(p) < 0.000001f) return q >= 0f;
+
+        float ratio = q / p;
+        if (p < 0f)
+        {
+            if (ratio > tMax) return false;
+            if (ratio > tMin) tMin = ratio;
+        }
+        else
+        {
+            if (ratio < tMin) return false;
+            if (ratio < tMax) tMax = ratio;
+        }
+
+        return true;
     }
 
     async void PlacePuzzleOnAnchor()
