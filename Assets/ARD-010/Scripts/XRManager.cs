@@ -36,17 +36,26 @@ public class XRManager : MonoBehaviour
 
     [Header("Player")]
     public Transform playerTransform;
+    private Vector3 previousPlayerPosition;
+    private bool hasPreviousPlayerPosition;
+    private bool movingBackwardsWhileFacingForward;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (playerTransform != null)
+        {
+            previousPlayerPosition = playerTransform.position;
+            hasPreviousPlayerPosition = true;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        UpdatePlayerMovementDirection();
+
         switch (gameManager.gameState)
         {
             case GameManager.GameState.Start: Update_GSStart(); break;
@@ -56,6 +65,37 @@ public class XRManager : MonoBehaviour
             case GameManager.GameState.End: Update_GSEnd(); break;
         }
     }
+
+    public bool IsMovingBackwardsWhileFacingForward()
+    {
+        return movingBackwardsWhileFacingForward;
+    }
+
+    private void UpdatePlayerMovementDirection()
+    {
+        if (playerTransform == null)
+        {
+            hasPreviousPlayerPosition = false;
+            movingBackwardsWhileFacingForward = false;
+            return;
+        }
+
+        Vector3 currentPosition = playerTransform.position;
+        Vector3 movement = currentPosition - previousPlayerPosition;
+        movement.y = 0f;
+
+        Vector3 forward = playerTransform.forward;
+        forward.y = 0f;
+
+        movingBackwardsWhileFacingForward = hasPreviousPlayerPosition
+            && movement.sqrMagnitude > 0.0001f
+            && forward.sqrMagnitude > 0.0001f
+            && Vector3.Dot(movement, forward) < 0f;
+
+        previousPlayerPosition = currentPosition;
+        hasPreviousPlayerPosition = true;
+    }
+
     private void Update_GSStart()
     {
         planeManager.enabled = false;
@@ -79,6 +119,15 @@ public class XRManager : MonoBehaviour
     private void Update_GSPlaying()
     {
         ObjectPickupping();
+        if (IsMovingBackwardsWhileFacingForward())
+        {
+            gameManager.centrePanel.SetActive(true);
+            gameManager.centreText.text = "Don't move backwards!";
+        }
+        else
+        {
+            gameManager.centrePanel.SetActive(false);
+        }
         if (gameManager.heldItem != null) HoldObject();
     }
     private void Update_GSPass()
