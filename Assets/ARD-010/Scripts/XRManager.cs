@@ -87,10 +87,11 @@ public class XRManager : MonoBehaviour
         Vector3 forward = playerTransform.forward;
         forward.y = 0f;
 
+        float backwardSpeed = -Vector3.Dot(movement, forward.normalized) / Time.deltaTime;
         movingBackwardsWhileFacingForward = hasPreviousPlayerPosition
             && movement.sqrMagnitude > 0.0001f
             && forward.sqrMagnitude > 0.0001f
-            && Vector3.Dot(movement, forward) < 0f;
+            && backwardSpeed > 0.15f;
 
         previousPlayerPosition = currentPosition;
         hasPreviousPlayerPosition = true;
