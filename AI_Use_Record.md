@@ -97,3 +97,24 @@
 - *Finally, it walked through how the placement process would go, step-by-step, when using anchors.*
 ##### Q: Can you show me how that would look in C# code?
   - *Produced an example script for placing objects using anchors. Not copied, but referenced when implementing anchors.*
+
+#### Q: How do I make AR planes invisible during play?
+- *Produced the following code snippet.*
+    ```
+    using UnityEngine.XR.ARFoundation;
+
+    public class PlaneVisibility : MonoBehaviour
+    {
+        [SerializeField] private ARPlaneManager planeManager;
+
+        public void HidePlanes()
+        {
+            foreach (ARPlane plane in planeManager.trackables)
+            {
+                plane.GetComponent<MeshRenderer>().enabled = false;
+                plane.GetComponent<LineRenderer>().enabled = false;
+            }
+        }
+    }
+    ```
+

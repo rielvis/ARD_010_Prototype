@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,8 @@ public class XRManager : MonoBehaviour
     public GameManager gameManager;
 
     [Header("Puzzle Root")]
+    private bool puzzleIsPlaced;
+    private float scaleInRate;
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
 
@@ -43,16 +46,23 @@ public class XRManager : MonoBehaviour
     }
     private void Update_GSStart()
     {
-        
+        planeManager.enabled = false;
+        puzzleRootInstance = null;
+        puzzleIsPlaced = false;
     }
     private void Update_GSSetting()
     {
+        SetARPlaneVisualisation(true);
+        planeManager.enabled = true;
         PuzzlePlacement();
-        if (puzzleRootInstance != null) gameManager.SetGSPlaying();
+        if (puzzleRootInstance != null)
+        {
+            SetARPlaneVisualisation(false);
+            gameManager.SetGSPlaying();
+        }
     }
     private void Update_GSPlaying()
     {
-        
         ObjectPickupping();
         if (gameManager.heldItem != null) HoldObject();
     }
@@ -64,7 +74,6 @@ public class XRManager : MonoBehaviour
     {
         
     }
-
 
     async void PuzzlePlacement()
     {
@@ -131,5 +140,13 @@ public class XRManager : MonoBehaviour
         gameManager.isHoldingItem = false;
     }
 
-    // Function to check if the player swipes up and an object is held, then throws if all true
+    private void SetARPlaneVisualisation(bool enable)
+    {
+        foreach (ARPlane plane in planeManager.trackables)
+        {
+            plane.GetComponent<ARPlaneMeshVisualizer>().enabled = enable;
+            plane.GetComponent<MeshRenderer>().enabled = enable;
+            plane.GetComponent<LineRenderer>().enabled = enable;
+        }
+    }
 }
