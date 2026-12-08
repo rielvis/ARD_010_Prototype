@@ -122,3 +122,9 @@
 - *Implemented the changes seen with commit 1bfedf658475c8687dbf53f4d2273a3bc999f88b*.
 ##### Q: For this function, I also want to prevent placing the puzzle on the anchor if the puzzle intersects with a tracked wall (vertical plane via the plane manager).
   - *Implemented the changes seen with commit effc1b955c4da517875f306b3842fc2fb2480e34*.
+
+#### Q: In [XRManager.cs](), please create a bool method that checks whether the player moves backwards while facing forwards.
+- *Implemented the changes seen with commit 3043ba9629c7480625adf08518aba628c5f1d8fa.*
+##### Q: The detecting for backwards movement seems very sensitive, where the slightest movement backwards triggers it to be true. How do I make it less sensitive?
+  - *Explained that the senstivity comes from UpdatePlayerMovementDirection, and that it treats any movement in the backwards direction as backward movement, and that it would be better to compare backwards speed against a minimum threshold.*
+  - *It suggested some code to make this work, which I implemented as seen in commit 6041f3ab66f0b83e989f96ab9f820c1b3ebe5ef8.*
