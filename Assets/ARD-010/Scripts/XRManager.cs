@@ -23,6 +23,7 @@ public class XRManager : MonoBehaviour
     private float scaleInRate;
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
+    public PuzzleManager puzzleManager;
     private bool isPlacingPuzzle;
     private Pose previewPose;
     private readonly List<PreviewRendererMaterials> previewMaterials = new List<PreviewRendererMaterials>();
@@ -66,37 +67,6 @@ public class XRManager : MonoBehaviour
         }
     }
 
-    public bool IsMovingBackwardsWhileFacingForward()
-    {
-        return movingBackwardsWhileFacingForward;
-    }
-
-    private void UpdatePlayerMovementDirection()
-    {
-        if (playerTransform == null)
-        {
-            hasPreviousPlayerPosition = false;
-            movingBackwardsWhileFacingForward = false;
-            return;
-        }
-
-        Vector3 currentPosition = playerTransform.position;
-        Vector3 movement = currentPosition - previousPlayerPosition;
-        movement.y = 0f;
-
-        Vector3 forward = playerTransform.forward;
-        forward.y = 0f;
-
-        float backwardSpeed = -Vector3.Dot(movement, forward.normalized) / Time.deltaTime;
-        movingBackwardsWhileFacingForward = hasPreviousPlayerPosition
-            && movement.sqrMagnitude > 0.0001f
-            && forward.sqrMagnitude > 0.0001f
-            && backwardSpeed > 0.15f;
-
-        previousPlayerPosition = currentPosition;
-        hasPreviousPlayerPosition = true;
-    }
-
     private void Update_GSStart()
     {
         planeManager.enabled = false;
@@ -113,13 +83,12 @@ public class XRManager : MonoBehaviour
         PuzzlePlacement();
         if (puzzleIsPlaced)
         {
-            SetARPlaneVisualisation(false);
             gameManager.SetGSPlaying();
         }
     }
     private void Update_GSPlaying()
     {
-        ObjectPickupping();
+        SetARPlaneVisualisation(false);
         if (IsMovingBackwardsWhileFacingForward())
         {
             gameManager.centrePanel.SetActive(true);
@@ -140,15 +109,67 @@ public class XRManager : MonoBehaviour
         
     }
 
+    void PickupObject()
+    {
+        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
+
+        Vector2 screenPosition = Pointer.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(screenPosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            if (hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
+            {
+                gameManager.heldItem = hit.collider.gameObject;
+                gameManager.isHoldingItem = true;
+            }
+        }
+    }
+    void HoldObject()
+    {
+        Vector3 offset = new Vector3(0f, -0.2f, 0.8f);
+
+        if (gameManager.isHoldingItem)
+        {
+            gameManager.heldItem.transform.SetParent(Camera.main.transform);
+            gameManager.heldItem.transform.localPosition = offset;
+            gameManager.heldItem.transform.localRotation = Quaternion.identity;
+        }
+    }
+
+    public void DropObject()
+    {
+        if (gameManager.heldItem == null || !gameManager.isHoldingItem) return;
+        gameManager.heldItem.transform.SetParent(null);
+        gameManager.heldItem = null;
+        gameManager.isHoldingItem = false;
+    }
+
+    private void SetARPlaneVisualisation(bool enable)
+    {
+        foreach (ARPlane plane in planeManager.trackables)
+        {
+            plane.GetComponent<ARPlaneMeshVisualizer>().enabled = enable;
+            plane.GetComponent<MeshRenderer>().enabled = enable;
+            plane.GetComponent<LineRenderer>().enabled = enable;
+        }
+    }
+
 /// <summary>
-/// Lines 104-370 were mostly AI generated using Copilot Fusion Standard
-/// to instantiate a puzzle, set the transparency to half, and
-/// bind the puzzle to a camera raycast so the player can choose
-/// a placement location.
+/// The code below is mostly AI generated using Copilot Fusion Standard.
 /// 
-/// Before and when the player taps, it checks whether the puzzle is intersecting
-/// a tracked wall. If it is, it warns the player to avoid playing in a space that
-/// may be too small for the puzzle.
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
+/// 
 /// </summary>
 
     void PuzzlePlacement()
@@ -205,6 +226,19 @@ public class XRManager : MonoBehaviour
         {
             PlacePuzzleOnAnchor();
         }
+    }
+    async void PlacePuzzleOnAnchor()
+    {
+        isPlacingPuzzle = true;
+        var result = await anchorManager.TryAddAnchorAsync(previewPose);
+        isPlacingPuzzle = false;
+
+        if (!result.status.IsSuccess()) return;
+
+        ARAnchor anchor = result.value;
+        puzzleRootInstance.transform.SetParent(anchor.transform, true);
+        RestoreOriginalMaterials();
+        puzzleIsPlaced = true;
     }
 
     bool PuzzleIntersectsTrackedWall()
@@ -344,20 +378,6 @@ public class XRManager : MonoBehaviour
         return true;
     }
 
-    async void PlacePuzzleOnAnchor()
-    {
-        isPlacingPuzzle = true;
-        var result = await anchorManager.TryAddAnchorAsync(previewPose);
-        isPlacingPuzzle = false;
-
-        if (!result.status.IsSuccess()) return;
-
-        ARAnchor anchor = result.value;
-        puzzleRootInstance.transform.SetParent(anchor.transform, true);
-        RestoreOriginalMaterials();
-        puzzleIsPlaced = true;
-    }
-
     void SetPreviewMaterials(GameObject puzzleRoot)
     {
         foreach (Renderer renderer in puzzleRoot.GetComponentsInChildren<Renderer>(true))
@@ -433,51 +453,35 @@ public class XRManager : MonoBehaviour
         previewMaterials.Clear();
     }
 
-    void ObjectPickupping()
+
+    public bool IsMovingBackwardsWhileFacingForward()
     {
-        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
-
-        Vector2 screenPosition = Pointer.current.position.ReadValue();
-        Ray ray = Camera.main.ScreenPointToRay(screenPosition);
-
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            if (hit.collider.gameObject.tag == "Pickupable")
-            {
-                // hit.collider.gameObject.transform = in front of the player
-                gameManager.heldItem = hit.collider.gameObject;
-                gameManager.isHoldingItem = true;
-            }
-        }
+        return movingBackwardsWhileFacingForward;
     }
 
-    void HoldObject()
+    private void UpdatePlayerMovementDirection()
     {
-        Vector3 offset = new Vector3(0f, -0.2f, 0.8f);
-
-        if (gameManager.isHoldingItem)
+        if (playerTransform == null)
         {
-            gameManager.heldItem.transform.SetParent(Camera.main.transform);
-            gameManager.heldItem.transform.localPosition = offset;
-            gameManager.heldItem.transform.localRotation = Quaternion.identity;
+            hasPreviousPlayerPosition = false;
+            movingBackwardsWhileFacingForward = false;
+            return;
         }
-    }
 
-    public void DropObject()
-    {
-        if (gameManager.heldItem == null || !gameManager.isHoldingItem) return;
-        gameManager.heldItem.transform.SetParent(null);
-        gameManager.heldItem = null;
-        gameManager.isHoldingItem = false;
-    }
+        Vector3 currentPosition = playerTransform.position;
+        Vector3 movement = currentPosition - previousPlayerPosition;
+        movement.y = 0f;
 
-    private void SetARPlaneVisualisation(bool enable)
-    {
-        foreach (ARPlane plane in planeManager.trackables)
-        {
-            plane.GetComponent<ARPlaneMeshVisualizer>().enabled = enable;
-            plane.GetComponent<MeshRenderer>().enabled = enable;
-            plane.GetComponent<LineRenderer>().enabled = enable;
-        }
+        Vector3 forward = playerTransform.forward;
+        forward.y = 0f;
+
+        float backwardSpeed = -Vector3.Dot(movement, forward.normalized) / Time.deltaTime;
+        movingBackwardsWhileFacingForward = hasPreviousPlayerPosition
+            && movement.sqrMagnitude > 0.0001f
+            && forward.sqrMagnitude > 0.0001f
+            && backwardSpeed > 0.60f;
+
+        previousPlayerPosition = currentPosition;
+        hasPreviousPlayerPosition = true;
     }
 }
