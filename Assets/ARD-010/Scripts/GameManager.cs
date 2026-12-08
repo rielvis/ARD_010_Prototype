@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public GameState previousGameState;
     public enum PlayerTurn {PlayerA, PlayerB}
     public PlayerTurn playerTurn;
+    public float gameTimer;
     public XRManager xrmanagers;
 
     [Header("Player")]
@@ -73,11 +74,17 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log(playerTransform.position);
         }
+
+        if (gameState == GameState.Playing || gameState == GameState.Pass)
+        {
+            gameTimer += Time.deltaTime;
+        }
     }
 
     public void SetGSStart()
     {
         SetGameState(GameState.Start);
+        gameTimer = 0f;
         // ResetPuzzles();
     }
     
@@ -243,7 +250,8 @@ public class GameManager : MonoBehaviour
             playerLetter.text = "";
 
             centrePanel.SetActive(true);
-            centreText.text = "You've completed the game!\n\nPress 'RESTART' to reset and play again!";
+            centreText.text = 
+                $"You've completed the game!\n\nIt took you {gameTimer:0.00} seconds to complete.\n\nPress 'RESTART' to reset and play again!";
 
             bottomPanel.SetActive(true);
             bpRestartButton.SetActive(true);
