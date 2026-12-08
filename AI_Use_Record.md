@@ -118,5 +118,7 @@
     }
     ```
 
-#### Q: I want this function to first instantiate the puzzle root prefab, make it semi-transparent, and have it follow a raycast from the centre of the screen to a tracked floor. Then, I want the player to be able to tap the screen and it adds that puzzle root prefab to an anchor, makes it fully opaque, and it no longer follows the centre-screen raycast. puzzleIsPlaced is set to true once this happens.
-- *Implemented the changes seen with commit 1bfedf658475c8687dbf53f4d2273a3bc999f88b*
+#### Q: I want this function (`PuzzlePlacement()` in XRManager) to first instantiate the puzzle root prefab, make it semi-transparent, and have it follow a raycast from the centre of the screen to a tracked floor. Then, I want the player to be able to tap the screen and it adds that puzzle root prefab to an anchor, makes it fully opaque, and it no longer follows the centre-screen raycast. puzzleIsPlaced is set to true once this happens.
+- *Implemented the changes seen with commit 1bfedf658475c8687dbf53f4d2273a3bc999f88b*.
+##### Q: For this function, I also want to prevent placing the puzzle on the anchor if the puzzle intersects with a tracked wall (vertical plane via the plane manager).
+  - *Implemented the changes seen with commit effc1b955c4da517875f306b3842fc2fb2480e34*.

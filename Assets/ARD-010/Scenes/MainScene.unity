@@ -687,6 +687,8 @@ MonoBehaviour:
   gameState: 0
   previousGameState: 0
   playerTurn: 0
+  gameTimer: 0
+  xrmanagers: {fileID: 0}
   playerTransform: {fileID: 1993373000}
   playerPassButtonOn: 0
   puzzleRootInstance: {fileID: 0}
@@ -708,6 +710,9 @@ MonoBehaviour:
   playerAColor: {r: 1, g: 0, b: 0, a: 0.49803922}
   playerBColor: {r: 0, g: 0, b: 1, a: 0.49803922}
   gameColor: {r: 0, g: 1, b: 0, a: 0.49803922}
+  heldItem: {fileID: 0}
+  isHoldingItem: 0
+  chest: {fileID: 0}
 --- !u!1 &497637935
 GameObject:
   m_ObjectHideFlags: 0
@@ -1509,9 +1514,6 @@ MonoBehaviour:
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}
-  heldItem: {fileID: 0}
-  isHoldingItem: 0
-  chest: {fileID: 0}
 --- !u!1 &1176220212
 GameObject:
   m_ObjectHideFlags: 0
@@ -2484,7 +2486,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_PlanePrefab: {fileID: 499074089206189264, guid: c861750ac8caef149bb46476a3aaf11b, type: 3}
-  m_DetectionMode: 1
+  m_DetectionMode: -1
 --- !u!1 &1911256680
 GameObject:
   m_ObjectHideFlags: 0
