@@ -187,7 +187,7 @@ public class GameManager : MonoBehaviour
             /// Once placed, it cannot be moved and we can begin playing.
 
             headerPanel.SetActive(true);
-            headerText.text = "Scan the room and tap where you want to place the puzzle.";
+            headerText.text = "Setting puzzle...";
 
             playerIndicator.SetActive(true);
             playerLetter.text = "";

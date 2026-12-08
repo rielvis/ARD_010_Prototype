@@ -91,7 +91,7 @@ public class XRManager : MonoBehaviour
     }
 
 /// <summary>
-/// Lines 104-370 were AI generated using Copilot Fusion Standard
+/// Lines 104-370 were mostly AI generated using Copilot Fusion Standard
 /// to instantiate a puzzle, set the transparency to half, and
 /// bind the puzzle to a camera raycast so the player can choose
 /// a placement location.
@@ -138,7 +138,16 @@ public class XRManager : MonoBehaviour
         puzzleRootInstance.transform.SetPositionAndRotation(previewPose.position, previewPose.rotation);
         puzzleRootInstance.SetActive(true);
 
-        PuzzleIntersectsTrackedWall();
+        if (PuzzleIntersectsTrackedWall())
+        {
+            gameManager.centrePanel.SetActive(true);
+            gameManager.centreText.text = "Puzzle is intersecting with a wall.\n\nLook for another location...";
+        }
+        else if (!PuzzleIntersectsTrackedWall())
+        {
+            gameManager.centrePanel.SetActive(true);
+            gameManager.centreText.text = "Scan the room and tap the screen to place the puzzle.\n\nTrace the edges between floors and walls for better tracking.";
+        }
 
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame &&
@@ -165,8 +174,6 @@ public class XRManager : MonoBehaviour
             {
                 if (BoundsIntersectPlaneBoundary(renderer.bounds, plane))
                 {
-                    gameManager.centrePanel.SetActive(true);
-                    gameManager.centreText.text = "Puzzle is intersecting with a wall.\n\nLook for another location...";
                     return true;
                 } 
             }
