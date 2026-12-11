@@ -49,11 +49,6 @@ public class GameManager : MonoBehaviour
     public Color playerBColor;
     public Color gameColor;
 
-    [Header("Held Items")]
-    public GameObject heldItem = null;
-    public bool isHoldingItem = false;
-    private float waitTimer;
-
     [Header("Other")]
     public GameObject chest;
     
