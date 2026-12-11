@@ -142,10 +142,11 @@ public class XRManager : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
-            if (hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
+            if (hit.collider.gameObject.GetComponent<ObjectController>() &&
+                hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
             {
                 // Highlight the object
-                if (originalMaterial == null) 
+                if (originalMaterial == null)
                 {
                     originalMaterial = hit.collider.gameObject.GetComponent<Renderer>().material;
                     hit.collider.gameObject.GetComponent<Renderer>().material = highlightMaterial;
