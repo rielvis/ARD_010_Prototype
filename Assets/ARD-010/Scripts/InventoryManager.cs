@@ -7,7 +7,9 @@ public class InventoryManager : MonoBehaviour
     /// Because it is a set number of items, I'll use booleans to track whether we have something or not.
     /// </summary>
     
-    public bool hasCodeboxKey;
+    [Header("Held Items")]
+    public GameObject heldItem = null;
+    public bool isHoldingItem = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

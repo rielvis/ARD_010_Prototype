@@ -15,15 +15,16 @@ public class XRManager : MonoBehaviour
     public ARRaycastManager raycastManager;
     private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
-    [Header("Game Manager")]
+    [Header("Other Managers")]
     public GameManager gameManager;
+    public InventoryManager inventoryManager;
+    public PuzzleManager puzzleManager;
 
     [Header("Puzzle Root")]
     private bool puzzleIsPlaced;
     private float scaleInRate;
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
-    public PuzzleManager puzzleManager;
     private bool isPlacingPuzzle;
     private Pose previewPose;
     private readonly List<PreviewRendererMaterials> previewMaterials = new List<PreviewRendererMaterials>();
@@ -98,11 +99,11 @@ public class XRManager : MonoBehaviour
         {
             gameManager.centrePanel.SetActive(false);
         }
-        if (gameManager.heldItem != null) HoldObject();
+        if (inventoryManager.heldItem != null) HoldObject();
     }
     private void Update_GSPass()
     {
-        if (gameManager.heldItem != null) HoldObject();
+        if (inventoryManager.heldItem != null) HoldObject();
     }
     private void Update_GSEnd()
     {
@@ -120,8 +121,8 @@ public class XRManager : MonoBehaviour
         {
             if (hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
             {
-                gameManager.heldItem = hit.collider.gameObject;
-                gameManager.isHoldingItem = true;
+                inventoryManager.heldItem = hit.collider.gameObject;
+                inventoryManager.isHoldingItem = true;
             }
         }
     }
@@ -129,20 +130,20 @@ public class XRManager : MonoBehaviour
     {
         Vector3 offset = new Vector3(0f, -0.2f, 0.8f);
 
-        if (gameManager.isHoldingItem)
+        if (inventoryManager.isHoldingItem)
         {
-            gameManager.heldItem.transform.SetParent(Camera.main.transform);
-            gameManager.heldItem.transform.localPosition = offset;
-            gameManager.heldItem.transform.localRotation = Quaternion.identity;
+            inventoryManager.heldItem.transform.SetParent(Camera.main.transform);
+            inventoryManager.heldItem.transform.localPosition = offset;
+            inventoryManager.heldItem.transform.localRotation = Quaternion.identity;
         }
     }
 
     public void DropObject()
     {
-        if (gameManager.heldItem == null || !gameManager.isHoldingItem) return;
-        gameManager.heldItem.transform.SetParent(null);
-        gameManager.heldItem = null;
-        gameManager.isHoldingItem = false;
+        if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
+        inventoryManager.heldItem.transform.SetParent(null);
+        inventoryManager.heldItem = null;
+        inventoryManager.isHoldingItem = false;
     }
 
     private void SetARPlaneVisualisation(bool enable)
