@@ -1511,6 +1511,8 @@ MonoBehaviour:
   anchorManager: {fileID: 1827886099}
   raycastManager: {fileID: 1827886100}
   gameManager: {fileID: 367922892}
+  inventoryManager: {fileID: 0}
+  puzzleManager: {fileID: 0}
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}
@@ -1695,7 +1697,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e4de2bde3d45bd4180c18a0f4047fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  hasCodeboxKey: 0
+  heldItem: {fileID: 0}
+  isHoldingItem: 0
 --- !u!1 &1346544057
 GameObject:
   m_ObjectHideFlags: 0

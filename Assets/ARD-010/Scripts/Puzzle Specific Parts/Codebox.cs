@@ -39,7 +39,7 @@ public class Codebox : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             Debug.Log($"Hit: {hit.collider.gameObject.name}");
-            if (hit.collider.name == "Codebox" && inventoryManager.hasCodeboxKey == true)
+            if (hit.collider.name == "Codebox" && inventoryManager.heldItem.name == "Key")
             {
                 keypadCodeHint.SetActive(true);
                 keypad.RandomiseCode();

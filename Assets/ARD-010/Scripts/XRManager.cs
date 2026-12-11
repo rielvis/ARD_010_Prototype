@@ -110,6 +110,22 @@ public class XRManager : MonoBehaviour
         
     }
 
+    public void TouchObject()
+    {
+        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
+
+        Vector2 screenPosition = Pointer.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(screenPosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            if (hit.collider.gameObject.GetComponent<ObjectController>().canBeTouched)
+            {
+                // flash-highlight the object to show that it was touched
+            }
+        }
+    }
+    
     void PickupObject()
     {
         if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
@@ -126,6 +142,7 @@ public class XRManager : MonoBehaviour
             }
         }
     }
+
     void HoldObject()
     {
         Vector3 offset = new Vector3(0f, -0.2f, 0.8f);
@@ -158,19 +175,6 @@ public class XRManager : MonoBehaviour
 
 /// <summary>
 /// The code below is mostly AI generated using Copilot Fusion Standard.
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
-/// 
 /// </summary>
 
     void PuzzlePlacement()

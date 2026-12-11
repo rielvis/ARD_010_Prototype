@@ -1832,11 +1832,12 @@ MonoBehaviour:
   chest: {fileID: 0}
   gameManager: {fileID: 0}
   raycastManager: {fileID: 0}
-  light1: {fileID: 847028769119303784}
-  light2: {fileID: 5248657293209672445}
-  light3: {fileID: 3070238615124704471}
-  light4: {fileID: 3558026033971550374}
-  light5: {fileID: 1361950170215278867}
+  lights:
+  - {fileID: 847028769119303784}
+  - {fileID: 5248657293209672445}
+  - {fileID: 3070238615124704471}
+  - {fileID: 3558026033971550374}
+  - {fileID: 1361950170215278867}
   noLight: {fileID: 2100000, guid: bb22b2dcfaa15084a8e699a5a21ed54b, type: 2}
   greenLight: {fileID: 2100000, guid: e27b0b0090e9e074399187aebe8d52ed, type: 2}
   yellowLight: {fileID: 2100000, guid: b8a0359b2a81a76408c8a05715b3429c, type: 2}

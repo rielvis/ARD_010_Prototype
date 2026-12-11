@@ -24,11 +24,7 @@ public class Keypad : MonoBehaviour
     readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
     [Header("Input Lights")]
-    [SerializeField] private Renderer light1;
-    [SerializeField] private Renderer light2;
-    [SerializeField] private Renderer light3;
-    [SerializeField] private Renderer light4;
-    [SerializeField] private Renderer light5;
+    [SerializeField] private Renderer[] lights = new Renderer[5];
 
     public Material noLight;
     public Material greenLight;
@@ -38,7 +34,7 @@ public class Keypad : MonoBehaviour
     void Start()
     {
         isLocked = true;
-        RandomiseCode(); //also being run when the code is revealed...
+        RandomiseCode();
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         raycastManager = GameObject.Find("XR Origin").GetComponent<ARRaycastManager>();
     }
@@ -94,44 +90,25 @@ public class Keypad : MonoBehaviour
     {
         if (input.Length == 0 && isLocked == true)
         {
-            light1.material = noLight;
-            light2.material = noLight;
-            light3.material = noLight;
-            light4.material = noLight;
-            light5.material = noLight;
+            for (int i = 0; i < lights.Length; i++)
+            {
+                lights[i].material = noLight;
+            }
         }
         else if (isLocked == false)
         {
-            light1.material = greenLight;
-            light2.material = greenLight;
-            light3.material = greenLight;
-            light4.material = greenLight;
-            light5.material = greenLight;
-        }
-        
-        if (input.Length >= 1 && isLocked == true)
-        {
-            light1.material = yellowLight;
-        }
-        
-        if (input.Length >= 2 && isLocked == true)
-        {
-            light2.material = yellowLight;
+            for (int i = 0; i < lights.Length; i++)
+            {
+                lights[i].material = greenLight;
+            }
         }
 
-        if (input.Length >= 3 && isLocked == true)
+        for (int i = 0; i < lights.Length; i++)
         {
-            light3.material = yellowLight;
-        }
-
-        if (input.Length >= 4 && isLocked == true)
-        {
-            light4.material = yellowLight;
-        }
-
-        if (input.Length >= 5 && isLocked == true)
-        {
-            light5.material = yellowLight;
+            if (input.Length >= i+1 && isLocked == true)
+            {
+                lights[i].material = yellowLight;
+            }
         }
     }
 
@@ -146,7 +123,7 @@ public class Keypad : MonoBehaviour
             Debug.Log(code);
             codeHint.text = code;
         }
-        else
+        else if (!isNumberCode) // therefore a word code
         {
             code += wordCodes[Random.Range(0, 3)];
         }
