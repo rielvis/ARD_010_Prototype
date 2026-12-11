@@ -1511,11 +1511,13 @@ MonoBehaviour:
   anchorManager: {fileID: 1827886099}
   raycastManager: {fileID: 1827886100}
   gameManager: {fileID: 367922892}
-  inventoryManager: {fileID: 0}
+  inventoryManager: {fileID: 1229559251}
   puzzleManager: {fileID: 0}
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}
+  originalMaterial: {fileID: 0}
+  highlightMaterial: {fileID: 0}
 --- !u!1 &1176220212
 GameObject:
   m_ObjectHideFlags: 0

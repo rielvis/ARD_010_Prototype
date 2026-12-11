@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 6190445566791531423}
   - component: {fileID: 7200274479965311225}
   - component: {fileID: 1940387325800766722}
+  - component: {fileID: 8501472249166049795}
   m_Layer: 0
   m_Name: Lid
   m_TagString: Untagged
@@ -533,6 +534,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8501472249166049795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3846979617620569805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda63382bedcf874f98100c7752e438a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectController
+  canBeTouched: 1
+  canBePickedUp: 0
 --- !u!1 &4119300753689925161
 GameObject:
   m_ObjectHideFlags: 0

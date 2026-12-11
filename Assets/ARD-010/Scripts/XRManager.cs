@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 using Unity.Collections;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
+using Unity.VisualScripting;
 
 public class XRManager : MonoBehaviour
 {
@@ -84,12 +85,15 @@ public class XRManager : MonoBehaviour
         PuzzlePlacement();
         if (puzzleIsPlaced)
         {
+            puzzleManager = puzzleRootInstance.GetComponent<PuzzleManager>();
             gameManager.SetGSPlaying();
         }
     }
     private void Update_GSPlaying()
     {
         SetARPlaneVisualisation(false);
+        FindObjectToPickUp();
+
         if (IsMovingBackwardsWhileFacingForward())
         {
             gameManager.centrePanel.SetActive(true);
@@ -99,6 +103,7 @@ public class XRManager : MonoBehaviour
         {
             gameManager.centrePanel.SetActive(false);
         }
+        
         if (inventoryManager.heldItem != null) HoldObject();
     }
     private void Update_GSPass()
@@ -126,19 +131,34 @@ public class XRManager : MonoBehaviour
         }
     }
     
-    void PickupObject()
-    {
-        if (Pointer.current == null || !Pointer.current.press.wasPressedThisFrame) return;
+    [Header("Item Selection Materials")]
+    [SerializeField] private Material originalMaterial;
+    [SerializeField] private Material highlightMaterial;
 
-        Vector2 screenPosition = Pointer.current.position.ReadValue();
+    void FindObjectToPickUp()
+    {
+        Vector2 screenPosition = new Vector2(0, 0);
         Ray ray = Camera.main.ScreenPointToRay(screenPosition);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {
             if (hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
             {
-                inventoryManager.heldItem = hit.collider.gameObject;
-                inventoryManager.isHoldingItem = true;
+                // Highlight the object
+                if (originalMaterial == null) 
+                {
+                    originalMaterial = hit.collider.gameObject.GetComponent<Renderer>().material;
+                    hit.collider.gameObject.GetComponent<Renderer>().material = highlightMaterial;
+                }
+
+                if (Pointer.current.press.wasPressedThisFrame && inventoryManager.heldItem == null)
+                {
+                    // De-highlight the object
+                    hit.collider.gameObject.GetComponent<Renderer>().material = originalMaterial;
+                    originalMaterial = null;
+
+                    inventoryManager.heldItem = hit.collider.gameObject;
+                }
             }
         }
     }

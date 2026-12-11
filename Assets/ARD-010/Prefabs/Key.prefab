@@ -459,6 +459,7 @@ GameObject:
   - component: {fileID: 8822310327742504849}
   - component: {fileID: 5676843415409660852}
   - component: {fileID: 7997768664532637507}
+  - component: {fileID: 1275826478279234590}
   - component: {fileID: 8254399372657255633}
   m_Layer: 0
   m_Name: Key
@@ -534,6 +535,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 8, z: 1.5}
   m_Center: {x: 0, y: -1, z: 0}
+--- !u!114 &1275826478279234590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7945839634171715510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda63382bedcf874f98100c7752e438a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectController
+  canBeTouched: 1
+  canBePickedUp: 1
 --- !u!114 &8254399372657255633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,3 +561,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb190221dd0bec041be15e205ff88466, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyBehaviour
+  keypadCodeHint: {fileID: 0}

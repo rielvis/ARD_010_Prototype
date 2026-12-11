@@ -20,6 +20,7 @@ public class InventoryManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (heldItem != null) isHoldingItem = true;
+        else if (heldItem == null) isHoldingItem = false;
     }
 }
