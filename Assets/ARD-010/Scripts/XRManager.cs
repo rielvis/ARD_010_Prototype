@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,7 +5,6 @@ using UnityEngine.Rendering;
 using Unity.Collections;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
-using Unity.VisualScripting;
 
 public class XRManager : MonoBehaviour
 {
@@ -135,12 +133,6 @@ public class XRManager : MonoBehaviour
             }
         }
     }
-    
-    // ===================================================================
-
-    
-
-    // ============
 
     void HoldObject()
     {
