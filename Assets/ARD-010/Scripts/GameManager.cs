@@ -131,17 +131,7 @@ public class GameManager : MonoBehaviour
         Destroy(puzzleRootInstance);
     }
 
-    // public void ShowUI()
-    // {
-    //     canvas.gameObject.SetActive(true);
-    // }
-
-    // public void HideUI()
-    // {
-    //     canvas.gameObject.SetActive(false);
-    // }
-
-    void SetGameState(GameState state)
+    private void SetGameState(GameState state)
     {
         previousGameState = gameState;
         gameState = state;
@@ -254,4 +244,14 @@ public class GameManager : MonoBehaviour
             bpBeginButton.SetActive(false);
         }
     }
+
+    // public void ShowUI()
+    // {
+    //     canvas.gameObject.SetActive(true);
+    // }
+
+    // public void HideUI()
+    // {
+    //     canvas.gameObject.SetActive(false);
+    // }
 }

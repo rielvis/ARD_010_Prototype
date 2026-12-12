@@ -1824,14 +1824,13 @@ MonoBehaviour:
   - badge
   - beach
   - decaf
-  isNumberCode: 0
+  isNumberCode: 1
   code: 
   input: 
   isLocked: 0
   codeHint: {fileID: 0}
   chest: {fileID: 0}
   gameManager: {fileID: 0}
-  raycastManager: {fileID: 0}
   lights:
   - {fileID: 847028769119303784}
   - {fileID: 5248657293209672445}
