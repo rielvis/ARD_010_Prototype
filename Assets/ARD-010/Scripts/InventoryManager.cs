@@ -20,7 +20,14 @@ public class InventoryManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (heldItem != null) isHoldingItem = true;
-        else if (heldItem == null) isHoldingItem = false;
+        if (heldItem != null)
+        {
+            isHoldingItem = true;
+            heldItem.GetComponent<Collider>().isTrigger = true;
+        } 
+        else if (heldItem == null)
+        {
+            isHoldingItem = false;
+        }
     }
 }
