@@ -59,6 +59,11 @@ public class XRManager : MonoBehaviour
     {
         UpdatePlayerMovementDirection();
 
+        if (gameManager.gameState != GameManager.GameState.Playing)
+        {
+            RestoreHighlightedObject();
+        }
+
         switch (gameManager.gameState)
         {
             case GameManager.GameState.Start: Update_GSStart(); break;
@@ -131,38 +136,11 @@ public class XRManager : MonoBehaviour
         }
     }
     
-    [Header("Item Selection Materials")]
-    [SerializeField] private Material originalMaterial;
-    [SerializeField] private Material highlightMaterial;
+    // ===================================================================
 
-    void FindObjectToPickUp()
-    {
-        Vector2 screenPosition = new Vector2(0, 0);
-        Ray ray = Camera.main.ScreenPointToRay(screenPosition);
+    
 
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            if (hit.collider.gameObject.GetComponent<ObjectController>() &&
-                hit.collider.gameObject.GetComponent<ObjectController>().canBePickedUp)
-            {
-                // Highlight the object
-                if (originalMaterial == null)
-                {
-                    originalMaterial = hit.collider.gameObject.GetComponent<Renderer>().material;
-                    hit.collider.gameObject.GetComponent<Renderer>().material = highlightMaterial;
-                }
-
-                if (Pointer.current.press.wasPressedThisFrame && inventoryManager.heldItem == null)
-                {
-                    // De-highlight the object
-                    hit.collider.gameObject.GetComponent<Renderer>().material = originalMaterial;
-                    originalMaterial = null;
-
-                    inventoryManager.heldItem = hit.collider.gameObject;
-                }
-            }
-        }
-    }
+    // ============
 
     void HoldObject()
     {
@@ -198,6 +176,7 @@ public class XRManager : MonoBehaviour
 /// The code below is mostly AI generated using Copilot Fusion Standard.
 /// </summary>
 
+/// PuzzlePlacement Logic
     void PuzzlePlacement()
     {
         if (puzzleIsPlaced || isPlacingPuzzle) return;
@@ -479,7 +458,6 @@ public class XRManager : MonoBehaviour
         previewMaterials.Clear();
     }
 
-
     public bool IsMovingBackwardsWhileFacingForward()
     {
         return movingBackwardsWhileFacingForward;
@@ -509,5 +487,79 @@ public class XRManager : MonoBehaviour
 
         previousPlayerPosition = currentPosition;
         hasPreviousPlayerPosition = true;
+    }
+
+
+
+/// Item Selection Logic
+    [Header("Item Selection Materials")]
+    [SerializeField] private Material highlightMaterial;
+    [SerializeField, Min(0f)] private float pickupRange = 2f;
+    private GameObject highlightedObject;
+    private Renderer highlightedRenderer;
+    private Material[] originalMaterials;
+
+    void FindObjectToPickUp()
+    {
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null)
+        {
+            RestoreHighlightedObject();
+            return;
+        }
+
+        Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        GameObject targetObject = null;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, pickupRange))
+        {
+            ObjectController objectController = hit.collider.GetComponent<ObjectController>();
+            if (objectController != null && objectController.canBePickedUp)
+            {
+                targetObject = hit.collider.gameObject;
+            }
+        }
+
+        if (targetObject != highlightedObject)
+        {
+            RestoreHighlightedObject();
+
+            if (targetObject != null && highlightMaterial != null)
+            {
+                Renderer targetRenderer = targetObject.GetComponent<Renderer>();
+                if (targetRenderer != null)
+                {
+                    originalMaterials = targetRenderer.sharedMaterials;
+                    Material[] highlightedMaterials = new Material[originalMaterials.Length];
+                    for (int i = 0; i < highlightedMaterials.Length; i++)
+                    {
+                        highlightedMaterials[i] = highlightMaterial;
+                    }
+
+                    targetRenderer.sharedMaterials = highlightedMaterials;
+                    highlightedObject = targetObject;
+                    highlightedRenderer = targetRenderer;
+                }
+            }
+        }
+
+        if (targetObject != null && inventoryManager.heldItem == null &&
+            Pointer.current != null && Pointer.current.press.wasPressedThisFrame)
+        {
+            RestoreHighlightedObject();
+            inventoryManager.heldItem = targetObject;
+        }
+    }
+
+    private void RestoreHighlightedObject()
+    {
+        if (highlightedRenderer != null && originalMaterials != null)
+        {
+            highlightedRenderer.sharedMaterials = originalMaterials;
+        }
+
+        highlightedObject = null;
+        highlightedRenderer = null;
+        originalMaterials = null;
     }
 }
