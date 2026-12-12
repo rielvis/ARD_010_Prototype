@@ -145,3 +145,8 @@
 #### Q: #attachment:XRManager.cs I want this method to highlight a game object in front of the camera the closer we are to it using the highlightMaterial, and to change back to its original material when we move away or out of range from it.
 - *Updated XRManager.cs to cast from the camera center within an Inspector-adjustable 2 m range. A pickable object is highlighted while targeted; its original materials are restored when the target changes, leaves range, or gameplay ends.*
 - *Implemented the changes seen with commit 77ccb155f3c936c877c2734fd1db1bb9c02efa05*.
+
+#### Q: /explain In this project, when an object is the heldItem and we call the DropObject() method, it seems to drop at a very high speed. It also seems to fall through the floor. Why is this and what could I do to fix it?
+- *The main issue is that holding an item changes its Transform, but doesn’t change how its Rigidbody behaves. HoldObject() parents the item to the camera and moves it every frame. The key prefab has a non-kinematic Rigidbody with gravity enabled, so physics is still simulating it while it’s being repositioned (Key.prefab). That can leave it with a large velocity when released. DropObject() turns the collider back on and reparents the item, but doesn’t reset its Rigidbody velocity or change its physics state. A fast-moving object using the default Discrete collision detection can tunnel through a thin collider..*
+- *It suggested to make the Rigidbody kinematic and to turn off gravity before moving it onto the camera. On drop, detach it from the camera, clear the linear velocity if I don't want to throw, then restore gravity / non-kinematic physics.*
+- *I implemented the changes in commit 85cc759588e0bbbbe1bfb8c623be69ee6125b9ad based on this suggestion.*
