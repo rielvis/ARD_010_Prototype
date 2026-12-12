@@ -5,6 +5,7 @@ using UnityEngine.Rendering;
 using Unity.Collections;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
+using Unity.XR.CoreUtils;
 
 public class XRManager : MonoBehaviour
 {
@@ -34,6 +35,8 @@ public class XRManager : MonoBehaviour
         public Material[] originalMaterials;
         public Material[] previewMaterials;
     }
+
+    private Transform[] sides = new Transform[2];
 
     [Header("Player")]
     public Transform playerTransform;
@@ -89,6 +92,8 @@ public class XRManager : MonoBehaviour
         if (puzzleIsPlaced)
         {
             puzzleManager = puzzleRootInstance.GetComponent<PuzzleManager>();
+            sides[0] = GameObject.Find("SideA").transform;
+            sides[1] = GameObject.Find("SideB").transform;
             gameManager.SetGSPlaying();
         }
     }
@@ -149,9 +154,19 @@ public class XRManager : MonoBehaviour
     public void DropObject()
     {
         if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
-        inventoryManager.heldItem.transform.SetParent(null);
+
+        inventoryManager.heldItem.GetComponent<Collider>().isTrigger = false;
+
+        if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.A)
+        {
+            inventoryManager.heldItem.transform.SetParent(sides[0]);
+        }
+        else if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.B)
+        {
+            inventoryManager.heldItem.transform.SetParent(sides[1]);
+        }
+        
         inventoryManager.heldItem = null;
-        inventoryManager.isHoldingItem = false;
     }
 
     private void SetARPlaneVisualisation(bool enable)
