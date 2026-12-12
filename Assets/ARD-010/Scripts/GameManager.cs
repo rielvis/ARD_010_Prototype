@@ -1,13 +1,13 @@
-using System;
 using TMPro;
-using UnityEngine.UI;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
     public enum GameState {Start, Setting, Pass, Playing, End}
+    public enum PuzzlePhase {}
+        // This is used to track at what point in the puzzle we are so we know which clue to give.
+        // Could be used for other things...
 
     [Header("Game Manager Variables")]
     public GameState gameState;
@@ -65,15 +65,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (debugButton.WasPressedThisFrame())
-        {
-            Debug.Log(playerTransform.position);
-        }
-
-        if (gameState == GameState.Playing || gameState == GameState.Pass)
-        {
-            gameTimer += Time.deltaTime;
-        }
+        if (gameState == GameState.Playing || gameState == GameState.Pass) gameTimer += Time.deltaTime;
     }
 
     public void SetGSStart()
