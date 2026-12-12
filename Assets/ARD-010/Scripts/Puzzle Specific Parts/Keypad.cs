@@ -10,10 +10,12 @@ public class Keypad : MonoBehaviour
     [SerializeField] private string code;
     public string input;
     public bool isLocked;
-    public TMP_Text codeHint;
+    public TMP_Text numberCodeHint;
+    public TMP_Text wordCodeHint;
 
     [Header("Managers")]
     public GameManager gameManager;
+    public PuzzleManager puzzleManager;
 
     [Header("Input Lights")]
     [SerializeField] private Renderer[] lights = new Renderer[5];
@@ -107,11 +109,24 @@ public class Keypad : MonoBehaviour
                 code += Random.Range(1, 10).ToString();
             }
             Debug.Log(code);
-            codeHint.text = code;
+            numberCodeHint.text = code;
         }
         else if (!isNumberCode) // therefore a word code
         {
             code += wordCodes[Random.Range(0, 3)];
+
+            if (code == wordCodes[0])
+            {
+                wordCodeHint.transform.localPosition = puzzleManager.badgeCircleHintPosition;
+            }
+            else if (code == wordCodes[1])
+            {
+                wordCodeHint.transform.localPosition = puzzleManager.beachCircleHintPosition;
+            }
+            else if (code == wordCodes[2])
+            {
+                wordCodeHint.transform.localPosition = puzzleManager.decafCircleHintPosition;
+            }
         }
     }
 }
