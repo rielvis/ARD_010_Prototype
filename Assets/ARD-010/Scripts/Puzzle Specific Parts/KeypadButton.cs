@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class KeypadButton : MonoBehaviour
+public class KeypadButton : ObjectController
 {
     public char character;
 }
