@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     public enum PlayerTurn {PlayerA, PlayerB}
     public PlayerTurn playerTurn;
     public float gameTimer;
-    public XRManager xrmanagers;
+    public XRManager xrmanager;
 
     [Header("Player")]
     public Transform playerTransform;
@@ -26,10 +26,6 @@ public class GameManager : MonoBehaviour
     public GameObject puzzleRootPrefab;
     public GameObject sideA;
     public GameObject sideB;
-
-    [Header("Input")]
-    public InputActionAsset InputActions;
-    private InputAction debugButton;
 
     [Header("UI Elements")]
     public GameObject headerPanel;
@@ -55,9 +51,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
-        xrmanagers = GameObject.Find("XRManager").GetComponent<XRManager>();
+        xrmanager = GameObject.Find("XRManager").GetComponent<XRManager>();
         playerTransform = GameObject.Find("Main Camera").transform;
-        debugButton = InputSystem.actions.FindAction("Debug");
 
         SetGSStart();
     }
