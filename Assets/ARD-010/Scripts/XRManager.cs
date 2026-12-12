@@ -155,7 +155,7 @@ public class XRManager : MonoBehaviour
     {
         if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
 
-        inventoryManager.heldItem.GetComponent<Collider>().isTrigger = false;
+        
 
         if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.A)
         {
@@ -165,6 +165,11 @@ public class XRManager : MonoBehaviour
         {
             inventoryManager.heldItem.transform.SetParent(sides[1]);
         }
+
+        inventoryManager.heldItem.GetComponent<Collider>().isTrigger = false;
+        inventoryManager.heldItem.GetComponent<Rigidbody>().linearVelocity = new Vector3(0,0,0);
+        inventoryManager.heldItem.GetComponent<Rigidbody>().isKinematic = false;
+        inventoryManager.heldItem.GetComponent<Rigidbody>().useGravity = true;
         
         inventoryManager.heldItem = null;
     }
@@ -555,6 +560,8 @@ public class XRManager : MonoBehaviour
         {
             RestoreHighlightedObject();
             inventoryManager.heldItem = targetObject;
+            inventoryManager.heldItem.GetComponent<Rigidbody>().isKinematic = true;
+            inventoryManager.heldItem.GetComponent<Rigidbody>().useGravity = false;
         }
     }
 
