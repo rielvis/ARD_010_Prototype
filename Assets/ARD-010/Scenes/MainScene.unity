@@ -710,8 +710,6 @@ MonoBehaviour:
   playerAColor: {r: 1, g: 0, b: 0, a: 0.49803922}
   playerBColor: {r: 0, g: 0, b: 1, a: 0.49803922}
   gameColor: {r: 0, g: 1, b: 0, a: 0.49803922}
-  heldItem: {fileID: 0}
-  isHoldingItem: 0
   chest: {fileID: 0}
 --- !u!1 &497637935
 GameObject:
@@ -1516,8 +1514,8 @@ MonoBehaviour:
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}
-  originalMaterial: {fileID: 0}
-  highlightMaterial: {fileID: 0}
+  highlightMaterial: {fileID: 2100000, guid: d0f8b31ac738b464a87c8e40746790ed, type: 2}
+  pickupRange: 2
 --- !u!1 &1176220212
 GameObject:
   m_ObjectHideFlags: 0

@@ -142,3 +142,6 @@
         && backwardSpeed > 0.15f;
     ```
 
+#### Q: #attachment:XRManager.cs I want this method to highlight a game object in front of the camera the closer we are to it using the highlightMaterial, and to change back to its original material when we move away or out of range from it.
+- *Updated XRManager.cs to cast from the camera center within an Inspector-adjustable 2 m range. A pickable object is highlighted while targeted; its original materials are restored when the target changes, leaves range, or gameplay ends.*
+- *Implemented the changes seen with commit 77ccb155f3c936c877c2734fd1db1bb9c02efa05*.
