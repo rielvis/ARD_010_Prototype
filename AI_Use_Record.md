@@ -30,7 +30,7 @@
       rotation
   );
 
-### *Coding Assistance*
+### *Coding Assistance & VS Code Copilot*
 #### Q: I have a GameObject called "Wall" that is a 3D cube. I want to be able to tap on it through the screen and detect it that way.
 - *Produced the following code example that I referred to for [ObjectDetector.cs]():*
     ```

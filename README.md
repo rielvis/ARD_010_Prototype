@@ -211,6 +211,20 @@ The three managers are mostly called by [XRManager.cs](/Assets/ARD-010/Scripts/X
 
 ---
 
+## Notices After Briefly Playtesting
+### Issue 1: Plane detection and overall tracking is spotty and inconsistent in variably lit environments.
+I noticed this while testing the game in an environment that was inconsistently lit. Having a lot of high-contrast shadows seemed to confuse the plane manager of what was and wasn't a surface, causing a lot of false surfaces to be created. Additionally, when the camera moved to a spot that was almost entirely dark, the puzzle objects stuttered and started drifting away. Bringing the camera back into the light brought the puzzle back to where it was originally placed.
+
+From this, I can infer and confirm that poor lighting conditions are not ideal, and that camera-based AR games should be played in well lit spaces.
+
+### Issue 2: Objects are still highlighted while picked up.
+This was actually only an issue for the larger beach ball, which I assume was still highlighted because it was still crossing the the static raycast in front of the camera responsible for highlighting objects that can be picked up.
+
+### Actions
+*Issue 2 was quickly addressed by adding a condition to the highlighting method to only highlight if the player is not currently holding an item.*
+
+---
+
 ## Build and Run Instructions
 
 This project is designed for an **Android** build.
