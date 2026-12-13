@@ -6,6 +6,7 @@ using Unity.Collections;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using Unity.XR.CoreUtils;
+using System;
 
 public class XRManager : MonoBehaviour
 {
@@ -43,6 +44,9 @@ public class XRManager : MonoBehaviour
     private Vector3 previousPlayerPosition;
     private bool hasPreviousPlayerPosition;
     private bool movingBackwardsWhileFacingForward;
+
+    [Header("Other")]
+    [SerializeField] private float throwForce;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -151,7 +155,7 @@ public class XRManager : MonoBehaviour
         }
     }
 
-    public void DropObject()
+    public void ThrowObject()
     {
         if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
 
@@ -165,9 +169,10 @@ public class XRManager : MonoBehaviour
         }
 
         inventoryManager.heldItem.GetComponent<Collider>().isTrigger = false;
-        inventoryManager.heldItem.GetComponent<Rigidbody>().linearVelocity = new Vector3(0,0,0);
         inventoryManager.heldItem.GetComponent<Rigidbody>().isKinematic = false;
         inventoryManager.heldItem.GetComponent<Rigidbody>().useGravity = true;
+        inventoryManager.heldItem.GetComponent<Rigidbody>().linearVelocity = playerTransform.forward * throwForce;
+        
         
         inventoryManager.heldItem = null;
     }
@@ -181,6 +186,11 @@ public class XRManager : MonoBehaviour
             plane.GetComponent<LineRenderer>().enabled = enable;
         }
     }
+
+/// <summary>
+/// The code below is mostly AI generated. See AI_Use_Record.md for details on how AI was used.
+/// </summary>
+
 
     #region Puzzle Placement
 
