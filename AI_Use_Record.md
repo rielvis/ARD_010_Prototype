@@ -161,3 +161,7 @@
 - *Refactored XRManager.cs with clear regions for puzzle placement, wall intersection checks, preview materials, object highlighting and pickup, player movement, preserved existing variables and public interfaces.*
 - *Validation: Assembly-CSharp.csproj builds successfully with no warnings or errors.*
 - *Implemented the changes of commit c9b78510381183b59476e57198f2c7c5ac3fbd89.*
+
+#### Q: #attachment:XRManager.cs /explain This line of code causes the item to be thrown at a global "world level" forward rather than where the player is facing. How might I make it so it launches in the direction the player is facing?
+- *Explained that `Vector3.forward` is always a world-space direction, and suggested to use `playerTransform.forward` instead.*
+- *Tested and implemented the change of commit abaef09d9e8d5151c90f00a4553a64c2d8a3f09e.*
