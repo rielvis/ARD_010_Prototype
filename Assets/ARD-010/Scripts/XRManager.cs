@@ -473,6 +473,8 @@ public class XRManager : MonoBehaviour
 
     #endregion
 
+    #region Backwards Movement Detection
+
     public bool IsMovingBackwardsWhileFacingForward()
     {
         return movingBackwardsWhileFacingForward;
@@ -503,6 +505,9 @@ public class XRManager : MonoBehaviour
         previousPlayerPosition = currentPosition;
         hasPreviousPlayerPosition = true;
     }
+
+    #endregion
+
     #region Object Highlighting and Pickup
 
     [Header("Item Selection Materials")]
