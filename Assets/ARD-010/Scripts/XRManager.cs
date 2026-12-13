@@ -90,8 +90,8 @@ public class XRManager : MonoBehaviour
     }
     private void Update_GSSetting()
     {
-        SetARPlaneVisualisation(true);
         planeManager.enabled = true;
+        SetARPlaneVisualisation(true);
         PuzzlePlacement();
         if (puzzleIsPlaced)
         {
