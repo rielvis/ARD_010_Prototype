@@ -16,11 +16,13 @@
 
 This Unity project intends to contain a simple AR game prototype (as well as tutorial practice work). 
 
-The main project files for the prototype submission are contained within [:/Assets/ARD-010]() and count towards LO2.
+The main project files for the prototype submission are contained within [/Assets/ARD-010]() and count towards LO2.
+
+See [AI_Use_Record.md](/AI_Use_Record.md) for a record of all instances of AI usage in developing this project.
 
 ---
 
-## Augmented Reality Design Considerations (LO2 & LO4)
+## Augmented Reality Design (LO2 & LO4)
 *Explain the live brief, the strengths and limitations of AR, how your project does and does not address those strengths and limitations, and finally evaluating the suitability for an end-user.*
 
 ### The Live Brief
@@ -109,17 +111,56 @@ Another concern with AR is the physical comfort of the experience. For this game
 #### Environmental Dependence
 Another challenge with AR is the dependence on the physical environment for tracking. While there are different types of tracking, this game uses camera-based tracking which depends on distinct visual cues from the physical environment to detect different edges and surfaces.
 
-***To ensure the camera-based tracking can work as effectively as possible, the player is adviced during the setting phase where tracking begins to trace the edges of walls and floors for a better tracking outcome. Tracking then continues to improve in the background while they play.***
+***To ensure the camera-based tracking can work as effectively as possible, the player is advised during the setting phase where tracking begins to trace the edges of walls and floors for a better tracking outcome. Tracking then continues to improve in the background while they play.***
 
 ### User-Centred Design
-#### The UI Elements
-...
+#### The Framework & UI Elements
+The game operates within a game state framework, and the UI changes within set elements. 
+
+There is a header section for text, a square box to indicate which player's turn it is, a bottom section for buttons (buttons at the bottom because this is where the thumbs are naturally closer to), and a centre panel that comes in and out of view.
+
+##### Start Phase
+- When the game starts, it has the title of the game in the header, a description of the game in the centre, and a "Begin" button at the bottom. This is intended to be a straightforward intro into starting the game.
+
+##### Setting Phase
+- When they tap begin, the game switching to a setting phase where the AR Plane Manager is enabled (previous disabled during start phase). This causes visualisations of the AR planes to start appearing as they are made from tracking.
+  - *The centre text has instruction to scan the area and to tap the screen to place the puzzle when they want. It also advises the player on how to effectively scan.*
+- During this phase, the puzzle itself is being previewed and the XRManager is checking whether the puzzle intersects a tracked wall plane.
+  - *If it does, the centre text changes to a warning that the puzzle cannot be placed. Tapping to place the puzzle is disabled here.*
+
+##### Playing Phase
+- As soon as the player sets the puzzle, the game begins. The header text indicates which player's turn it currently is and the bottom panel as two buttons:
+  - *A button to pass the phone to the other player which changes who's turn it is. (This changes an additional state enum which triggers the visibility of certain objects belonging to either side of the wall.)*
+  - *A button to throw an object. (This will only do something if the player is holding an object.)*
+
+- The centre is kept clear ***unless*** they start moving backwards, which makes the centre panel appear with a warning to not move backwards.
+
+##### Passing Phase
+- When the player is passing the phone, the button for passing changes text to say "Confirm Pass" while the centre panel appears with text saying "Passing to other player...". This ensures a clear process of passing the phone, instead of just giving the phone to the other player.
+- The passing phase is also where the visibility of certain objects are handled. When it is Player A's turn, all of the puzzle-specific objects on Player B's side of the wall are made invisible and untouchable, and vice versa. Passing the phone and changing the turn swaps the visibilities.
+  - *Although not necessary per the client's feedback, it was appreciated for the clarity in process.*
+
+##### End Phase
+- This is called when the players solve a final puzzle, and it is similar to the Start phase in UI. The only main difference is that the centre text has congratulations for the player and the resulting time it took to finish the game, as well as a "Restart" button to go back to the Start phase.
 
 #### The Keypad
-...
+There are two keypads, one with numbers and one with letters. They both have 9 buttons in a 3x3 layout going from 1/A to 9/I. Above the buttons are 5 spheres intended to be lights to indicate the input state of the keypad.
+
+Each keypad has a code in it and a variable to hold the input from the player. Depending on how many characters are in the input variable, a different number of lights will be lit.
+
+While inputting, they light up as yellow. If the code they input is the correct code, all 5 lights will shine green to indicate the code was correct and it has unlocked something. Otherwise, they will revert to black indicating the player can try again.
 
 #### The Perspective Puzzle (Word Code) Clues
-...
+The perspective puzzle is on Player A's side.  It involves a square whole in the wall and an image of 3 different cliparts on the other side: a beach, a sheriff's badge, and a crossed-out coffee cup. These are supposed to correlate to a 5 letter word of either "BEACH", "BADGE", or "DECAF".
+
+In an earlier iteration, there were no clues beyond the picture as to the word they relate to. This may have been fine for "BEACH" and "BADGE", but "DECAF" may not have been apparently clear.
+
+So, to help the player figure out this puzzle, 3 things were implemented:
+1. A circle was added in the whole to line up with the image that correlates to the code.
+2. All 3 words have the letters A, B, C, D, E, F, G, and H. These letters are in a circle layout around the wall hole to help the player figure out the word visually.
+3. Interactable objects (a beach ball, a generic badge, and a coffee cup explicitly labelled as "decaffeinated") are included on either side of the wall for the player to pick up and inspect.
+
+With those three additions, the player should hopefully be able to work out the clue more easily.
 
 ---
 
@@ -153,20 +194,20 @@ The three managers are mostly called by [XRManager.cs](/Assets/ARD-010/Scripts/X
 
 | Script | Purpose |
 |-|-:|
-| [XRManager.cs]() | |
-| [GameManager.cs]() | |
-| [PuzzleManager.cs]() | |
-| [InventoryManager.cs]() | |
-| [ObjectController.cs]() | |
+| [XRManager.cs](/Assets/ARD-010/Scripts/XRManager.cs) | Coordinates the Unity AR experience. It places the puzzle onto a detected horizontal surface, prevents placement through walls, manages item highlighting/picking/throwing, tracks backward player movement, and switches AR behavior based on the current game state. |
+| [GameManager.cs](/Assets/ARD-010/Scripts/GameManager.cs) | Controls the game’s state, two-player turn flow, timer, puzzle setup, and UI. It transitions between start, placement, pass, playing, and end states while updating screens and switching between the two players’ puzzle sides. |
+| [PuzzleManager.cs](/Assets/ARD-010/Scripts/PuzzleManager.cs) | Initializes and manages the physical puzzle pieces and their hint positions. It keeps clue objects static until gameplay begins and ends the game when the final keypad is unlocked. |
+| [InventoryManager.cs](/Assets/ARD-010/Scripts/InventoryManager.cs) | Tracks the currently held object and whether the player is holding an item. It sets the held object as a trigger collider while it remains in inventory. |
+| [ObjectController.cs](/Assets/ARD-010/Scripts/ObjectController.cs) | Stores whether a game object can be touched or picked up and identifies which puzzle side it is touching. Its OnTriggerStay updates the object’s side as A or B when overlapping the corresponding puzzle area. |
 
 #### Puzzle Specific Components
 | Script | Purpose |
 |-|-:|
-| [ChestController.cs]() | |
-| [Codebox.cs]() | |
-| [KeyBehaviour.cs]() | |
-| [Keypad.cs]() | |
-| [KeypadButton.cs]() | | 
+| [ChestController.cs](Assets/ARD-010/Scripts/PuzzleSpecificParts/ChestController.cs) | Controls whether the chest is locked or unlocked based on its connected word keypad. When locked, it disables the lid from being picked up and the key from being active; when unlocked, it enables the lid, reveals the key, and shows a green unlock light. |
+| [Codebox.cs](Assets/ARD-010/Scripts/PuzzleSpecificParts/Codebox.cs) | Initializes the codebox’s keypad hint as hidden and stores a reference to the inventory manager for later item checks. |
+| [KeyBehaviour.cs](Assets/ARD-010/Scripts/PuzzleSpecificParts/KeyBehaviour.cs) | Detects when the key enters the codebox, reveals the keypad hint, deactivates the key, and throws/drops it through the XR manager. |
+| [Keypad.cs](Assets/ARD-010/Scripts/PuzzleSpecificParts/Keypad.cs) | Implements keypad interaction and code validation. It generates a random number or word code, collects tapped button characters, updates the input lights, and unlocks the keypad when the entered code matches. |
+| [KeypadButton.cs](Assets/ARD-010/Scripts/PuzzleSpecificParts/KeypadButton.cs) | Holds a `char` value for which character to enter into Keypad.cs input. | 
 
 ---
 

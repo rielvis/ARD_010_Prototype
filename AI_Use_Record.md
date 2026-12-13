@@ -165,3 +165,16 @@
 #### Q: #attachment:XRManager.cs /explain This line of code causes the item to be thrown at a global "world level" forward rather than where the player is facing. How might I make it so it launches in the direction the player is facing?
 - *Explained that `Vector3.forward` is always a world-space direction, and suggested to use `playerTransform.forward` instead.*
 - *Tested and implemented the change of commit abaef09d9e8d5151c90f00a4553a64c2d8a3f09e.*
+
+#### Q: /explain Generate a short summary of what this script's main purpose is. (ran for each script identified in README.md)
+- *The following summaries were generated.*
+    - *XRManager.cs coordinates the Unity AR experience. It places the puzzle onto a detected horizontal surface, prevents placement through walls, manages item highlighting/picking/throwing, tracks backward player movement, and switches AR behavior based on the current game state.*
+    - *GameManager.cs controls the game’s state, two-player turn flow, timer, puzzle setup, and UI. It transitions between start, placement, pass, playing, and end states while updating screens and switching between the two players’ puzzle sides.*
+    - *PuzzleManager.cs initializes and manages the physical puzzle pieces and their hint positions. It keeps clue objects static until gameplay begins and ends the game when the final keypad is unlocked.*
+    - *InventoryManager.cs tracks the currently held object and whether the player is holding an item. It sets the held object as a trigger collider while it remains in inventory.*
+    - *ObjectController.cs stores whether a game object can be touched or picked up and identifies which puzzle side it is touching. Its `OnTriggerStay()` updates the object’s side as A or B when overlapping the corresponding puzzle area.*
+    - *ChestController.cs controls whether the chest is locked or unlocked based on its word keypad. When locked, it disables the lid and key; when unlocked, it enables the lid, reveals the key, and shows a green unlock light.*
+    - *Codebox.cs initializes the codebox’s keypad hint as hidden and stores a reference to the inventory manager for later item checks.*
+    - *KeyBehaviour.cs detects when the key enters the codebox, reveals the keypad hint, deactivates the key, and throws/drops it through the XR manager.*
+    - *Keypad.cs implements keypad interaction and code validation. It generates a random number or word code, collects tapped button characters, updates the input lights, and unlocks the keypad when the entered code matches.*
+    
