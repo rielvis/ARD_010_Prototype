@@ -532,7 +532,7 @@ public class XRManager : MonoBehaviour
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
         GameObject targetObject = GetPickupTarget(ray);
 
-        if (targetObject != highlightedObject)
+        if (targetObject != highlightedObject && inventoryManager.heldItem == null)
         {
             RestoreHighlightedObject();
             HighlightObject(targetObject);
