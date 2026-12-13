@@ -156,3 +156,8 @@
     - *When a rotated child is under a non-uniformly scaled parent, the combined transform can contain shear—what looks like diagonal bending. Unity’s Transform stores position, rotation, and scale, not shear; preserving the world transform during reparenting can’t always represent that combination cleanly.*
     - *Best fix: Don’t parent dropped objects directly under the scaled side transforms. Make unscaled SideA/SideB drop-holder transforms (scale (1,1,1)) under the puzzle root, and parent objects to those instead. Keep the existing scaled transforms for the side geometry/colliders if needed.*
 - *Implemented the changes in commit 3bcb0f097a5d6aa8fee6653bb07356bc1e53cd67 to reparent the Side area objects, so the dropped objects will reparent to a scale (1,1,1) object.*
+
+#### Q: (Pinning XRManager.cs) Refactor this file to be more concise and readable, and maintain all variables and references. Organise the functionality clearly between placing the puzzle, checking wall intersections, and highlighting objects to pick up.
+- *Refactored XRManager.cs with clear regions for puzzle placement, wall intersection checks, preview materials, object highlighting and pickup, player movement, preserved existing variables and public interfaces.*
+- *Validation: Assembly-CSharp.csproj builds successfully with no warnings or errors.*
+- *Implemented the changes of commit c9b78510381183b59476e57198f2c7c5ac3fbd89.*
