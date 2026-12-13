@@ -693,6 +693,7 @@ MonoBehaviour:
   playerPassButtonOn: 0
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
+  puzzleManager: {fileID: 0}
   sideA: {fileID: 0}
   sideB: {fileID: 0}
   headerPanel: {fileID: 745441386}
@@ -709,7 +710,6 @@ MonoBehaviour:
   playerAColor: {r: 1, g: 0, b: 0, a: 0.49803922}
   playerBColor: {r: 0, g: 0, b: 1, a: 0.49803922}
   gameColor: {r: 0, g: 1, b: 0, a: 0.49803922}
-  chest: {fileID: 0}
 --- !u!1 &497637935
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,7 +1512,7 @@ MonoBehaviour:
   gameManager: {fileID: 367922892}
   inventoryManager: {fileID: 1229559251}
   puzzleManager: {fileID: 0}
-  floorPlane: {fileID: 3671059329601540543, guid: e1a0d02b7e5763e47beed40520885edb, type: 3}
+  floorPlane: {fileID: 1556559779512052022, guid: a55bb6601ff9b8e40a23d951fcbff0de, type: 3}
   puzzleRootInstance: {fileID: 0}
   puzzleRootPrefab: {fileID: 403464797491333011, guid: 22c54cf265d666649b7c3bc096d01119, type: 3}
   playerTransform: {fileID: 1993373000}

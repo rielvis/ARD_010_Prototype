@@ -306,6 +306,7 @@ GameObject:
   - component: {fileID: 4758855697462004791}
   - component: {fileID: -3534373966722072134}
   - component: {fileID: 7890717131712472357}
+  - component: {fileID: 7954632308700413188}
   m_Layer: 0
   m_Name: DecafCoffee
   m_TagString: Untagged
@@ -378,3 +379,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.6, z: 1}
   m_Center: {x: 0, y: 0.04, z: 0}
+--- !u!114 &7954632308700413188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7718141371609736071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda63382bedcf874f98100c7752e438a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectController
+  canBeTouched: 0
+  canBePickedUp: 1
+  side: 0

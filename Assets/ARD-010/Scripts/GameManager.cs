@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [Header("Puzzle")]
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
+    public PuzzleManager puzzleManager;
     public GameObject sideA;
     public GameObject sideB;
 
@@ -44,8 +45,6 @@ public class GameManager : MonoBehaviour
     public Color playerBColor;
     public Color gameColor;
 
-    [Header("Other")]
-    public GameObject chest;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -95,6 +94,14 @@ public class GameManager : MonoBehaviour
         sideA = puzzleRootInstance.transform.Find("SideA").gameObject;
         sideB = puzzleRootInstance.transform.Find("SideB").gameObject;
 
+        puzzleManager = puzzleRootInstance.GetComponent<PuzzleManager>();
+
+        for (int i = 0; i < puzzleManager.wordClueObjects.Length; i++)
+        {
+            puzzleManager.wordClueObjects[i].GetComponent<Rigidbody>().useGravity = true;
+            puzzleManager.wordClueObjects[i].GetComponent<Rigidbody>().isKinematic = false;
+        }
+        
         if (playerTurn == PlayerTurn.PlayerA)
         {
             //Debug.Log("Activating Side A");

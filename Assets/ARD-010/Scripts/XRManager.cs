@@ -159,19 +159,12 @@ public class XRManager : MonoBehaviour
     {
         if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
 
-        if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.A)
-        {
-            inventoryManager.heldItem.transform.SetParent(sides[0]);
-        }
-        else if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.B)
-        {
-            inventoryManager.heldItem.transform.SetParent(sides[1]);
-        }
+        inventoryManager.heldItem.transform.SetParent(puzzleRootInstance.transform);
 
         inventoryManager.heldItem.GetComponent<Collider>().isTrigger = false;
         inventoryManager.heldItem.GetComponent<Rigidbody>().isKinematic = false;
         inventoryManager.heldItem.GetComponent<Rigidbody>().useGravity = true;
-        inventoryManager.heldItem.GetComponent<Rigidbody>().linearVelocity = playerTransform.forward * throwForce;
+        inventoryManager.heldItem.GetComponent<Rigidbody>().AddForce(playerTransform.forward * throwForce, ForceMode.Impulse);
         
         
         inventoryManager.heldItem = null;

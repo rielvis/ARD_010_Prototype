@@ -23,6 +23,7 @@ public class ChestController : MonoBehaviour
             isLocked = true;
             chestUnlockLight.material = noLight;
             lid.GetComponent<ObjectController>().canBePickedUp = false;
+            lid.GetComponent<Rigidbody>().isKinematic = true;
             codeboxKey.SetActive(false);
         }
         else
@@ -30,6 +31,7 @@ public class ChestController : MonoBehaviour
             isLocked = false;
             chestUnlockLight.material = greenLight;
             lid.GetComponent<ObjectController>().canBePickedUp = true;
+            lid.GetComponent<Rigidbody>().isKinematic = false;
             codeboxKey.SetActive(true);
         }
     }
