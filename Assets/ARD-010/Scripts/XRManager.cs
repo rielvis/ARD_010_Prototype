@@ -182,12 +182,9 @@ public class XRManager : MonoBehaviour
         }
     }
 
-/// <summary>
-/// The code below is mostly AI generated using Copilot Fusion Standard.
-/// </summary>
+    #region Puzzle Placement
 
-/// PuzzlePlacement Logic
-    void PuzzlePlacement()
+    private void PuzzlePlacement()
     {
         if (puzzleIsPlaced || isPlacingPuzzle) return;
 
@@ -224,24 +221,25 @@ public class XRManager : MonoBehaviour
         puzzleRootInstance.transform.SetPositionAndRotation(previewPose.position, previewPose.rotation);
         puzzleRootInstance.SetActive(true);
 
-        if (PuzzleIntersectsTrackedWall())
-        {
-            gameManager.centrePanel.SetActive(true);
-            gameManager.centreText.text = "Puzzle is intersecting with a wall.\n\nLook for another location...";
-        }
-        else if (!PuzzleIntersectsTrackedWall())
-        {
-            gameManager.centrePanel.SetActive(true);
-            gameManager.centreText.text = "Scan the room and tap the screen to place the puzzle.\n\nTrace the edges between floors and walls for better tracking.";
-        }
+        bool intersectsWall = PuzzleIntersectsTrackedWall();
+        UpdatePlacementPrompt(intersectsWall);
 
         // Pointer means a touchscreen on the phone, or the mouse in the Editor.
         if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame &&
-            !PuzzleIntersectsTrackedWall())
+            !intersectsWall)
         {
             PlacePuzzleOnAnchor();
         }
     }
+
+    private void UpdatePlacementPrompt(bool intersectsWall)
+    {
+        gameManager.centrePanel.SetActive(true);
+        gameManager.centreText.text = intersectsWall
+            ? "Puzzle is intersecting with a wall.\n\nLook for another location..."
+            : "Scan the room and tap the screen to place the puzzle.\n\nTrace the edges between floors and walls for better tracking.";
+    }
+
     async void PlacePuzzleOnAnchor()
     {
         isPlacingPuzzle = true;
@@ -253,12 +251,16 @@ public class XRManager : MonoBehaviour
         ARAnchor anchor = result.value;
         puzzleRootInstance.transform.SetParent(anchor.transform, true);
         GameObject floor = Instantiate(floorPlane, anchor.transform);
-        floor.transform.localPosition = new Vector3(0,0,0);
+        floor.transform.localPosition = Vector3.zero;
         RestoreOriginalMaterials();
         puzzleIsPlaced = true;
     }
 
-    bool PuzzleIntersectsTrackedWall()
+    #endregion
+
+    #region Wall Intersection
+
+    private bool PuzzleIntersectsTrackedWall()
     {
         Renderer[] renderers = puzzleRootInstance.GetComponentsInChildren<Renderer>(true);
         if (renderers.Length == 0) return false;
@@ -280,11 +282,10 @@ public class XRManager : MonoBehaviour
             }
         }
 
-        gameManager.centrePanel.SetActive(false);
         return false;
     }
 
-    bool BoundsIntersectPlaneBoundary(Bounds bounds, ARPlane plane)
+    private bool BoundsIntersectPlaneBoundary(Bounds bounds, ARPlane plane)
     {
         Vector3 min = new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
         Vector3 max = new Vector3(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity);
@@ -303,10 +304,6 @@ public class XRManager : MonoBehaviour
         const float planeTolerance = 0.02f;
         if (min.y > planeTolerance || max.y < -planeTolerance) return false;
 
-        float minX = min.x;
-        float maxX = max.x;
-        float minZ = min.z;
-        float maxZ = max.z;
         NativeArray<Vector2> boundary = plane.boundary;
 
         if (boundary.Length < 3)
@@ -314,7 +311,7 @@ public class XRManager : MonoBehaviour
             Vector2 centre = plane.centerInPlaneSpace;
             Vector2 extents = plane.extents;
             return RectanglesOverlap(
-                minX, minZ, maxX, maxZ,
+                min.x, min.z, max.x, max.z,
                 centre.x - extents.x, centre.y - extents.y,
                 centre.x + extents.x, centre.y + extents.y);
         }
@@ -322,30 +319,30 @@ public class XRManager : MonoBehaviour
         for (int i = 0; i < boundary.Length; i++)
         {
             Vector2 point = boundary[i];
-            if (PointInRectangle(point, minX, minZ, maxX, maxZ)) return true;
+            if (PointInRectangle(point, min.x, min.z, max.x, max.z)) return true;
 
             Vector2 nextPoint = boundary[(i + 1) % boundary.Length];
-            if (SegmentIntersectsRectangle(point, nextPoint, minX, minZ, maxX, maxZ)) return true;
+            if (SegmentIntersectsRectangle(point, nextPoint, min.x, min.z, max.x, max.z)) return true;
         }
 
-        return PointInPolygon(new Vector2(minX, minZ), boundary)
-            || PointInPolygon(new Vector2(minX, maxZ), boundary)
-            || PointInPolygon(new Vector2(maxX, minZ), boundary)
-            || PointInPolygon(new Vector2(maxX, maxZ), boundary);
+        return PointInPolygon(new Vector2(min.x, min.z), boundary)
+            || PointInPolygon(new Vector2(min.x, max.z), boundary)
+            || PointInPolygon(new Vector2(max.x, min.z), boundary)
+            || PointInPolygon(new Vector2(max.x, max.z), boundary);
     }
 
-    bool PointInRectangle(Vector2 point, float minX, float minY, float maxX, float maxY)
+    private static bool PointInRectangle(Vector2 point, float minX, float minY, float maxX, float maxY)
     {
         return point.x >= minX && point.x <= maxX && point.y >= minY && point.y <= maxY;
     }
 
-    bool RectanglesOverlap(float minAX, float minAY, float maxAX, float maxAY,
+    private static bool RectanglesOverlap(float minAX, float minAY, float maxAX, float maxAY,
         float minBX, float minBY, float maxBX, float maxBY)
     {
         return minAX <= maxBX && maxAX >= minBX && minAY <= maxBY && maxAY >= minBY;
     }
 
-    bool PointInPolygon(Vector2 point, NativeArray<Vector2> polygon)
+    private static bool PointInPolygon(Vector2 point, NativeArray<Vector2> polygon)
     {
         bool inside = false;
         for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
@@ -363,7 +360,7 @@ public class XRManager : MonoBehaviour
         return inside;
     }
 
-    bool SegmentIntersectsRectangle(Vector2 start, Vector2 end,
+    private static bool SegmentIntersectsRectangle(Vector2 start, Vector2 end,
         float minX, float minY, float maxX, float maxY)
     {
         float tMin = 0f;
@@ -376,7 +373,7 @@ public class XRManager : MonoBehaviour
             && ClipSegment(direction.y, maxY - start.y, ref tMin, ref tMax);
     }
 
-    bool ClipSegment(float p, float q, ref float tMin, ref float tMax)
+    private static bool ClipSegment(float p, float q, ref float tMin, ref float tMax)
     {
         if (Mathf.Abs(p) < 0.000001f) return q >= 0f;
 
@@ -395,7 +392,11 @@ public class XRManager : MonoBehaviour
         return true;
     }
 
-    void SetPreviewMaterials(GameObject puzzleRoot)
+    #endregion
+
+    #region Puzzle Preview Materials
+
+    private void SetPreviewMaterials(GameObject puzzleRoot)
     {
         foreach (Renderer renderer in puzzleRoot.GetComponentsInChildren<Renderer>(true))
         {
@@ -470,6 +471,8 @@ public class XRManager : MonoBehaviour
         previewMaterials.Clear();
     }
 
+    #endregion
+
     public bool IsMovingBackwardsWhileFacingForward()
     {
         return movingBackwardsWhileFacingForward;
@@ -500,10 +503,8 @@ public class XRManager : MonoBehaviour
         previousPlayerPosition = currentPosition;
         hasPreviousPlayerPosition = true;
     }
+    #region Object Highlighting and Pickup
 
-
-
-/// Item Selection Logic
     [Header("Item Selection Materials")]
     [SerializeField] private Material highlightMaterial;
     [SerializeField, Min(0f)] private float pickupRange = 2f;
@@ -511,7 +512,7 @@ public class XRManager : MonoBehaviour
     private Renderer highlightedRenderer;
     private Material[] originalMaterials;
 
-    void FindObjectToPickUp()
+    private void FindObjectToPickUp()
     {
         Camera mainCamera = Camera.main;
         if (mainCamera == null)
@@ -521,38 +522,12 @@ public class XRManager : MonoBehaviour
         }
 
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-        GameObject targetObject = null;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, pickupRange))
-        {
-            ObjectController objectController = hit.collider.GetComponent<ObjectController>();
-            if (objectController != null && objectController.canBePickedUp)
-            {
-                targetObject = hit.collider.gameObject;
-            }
-        }
+        GameObject targetObject = GetPickupTarget(ray);
 
         if (targetObject != highlightedObject)
         {
             RestoreHighlightedObject();
-
-            if (targetObject != null && highlightMaterial != null)
-            {
-                Renderer targetRenderer = targetObject.GetComponent<Renderer>();
-                if (targetRenderer != null)
-                {
-                    originalMaterials = targetRenderer.sharedMaterials;
-                    Material[] highlightedMaterials = new Material[originalMaterials.Length];
-                    for (int i = 0; i < highlightedMaterials.Length; i++)
-                    {
-                        highlightedMaterials[i] = highlightMaterial;
-                    }
-
-                    targetRenderer.sharedMaterials = highlightedMaterials;
-                    highlightedObject = targetObject;
-                    highlightedRenderer = targetRenderer;
-                }
-            }
+            HighlightObject(targetObject);
         }
 
         if (targetObject != null && inventoryManager.heldItem == null &&
@@ -563,6 +538,35 @@ public class XRManager : MonoBehaviour
             inventoryManager.heldItem.GetComponent<Rigidbody>().isKinematic = true;
             inventoryManager.heldItem.GetComponent<Rigidbody>().useGravity = false;
         }
+    }
+
+    private GameObject GetPickupTarget(Ray ray)
+    {
+        if (!Physics.Raycast(ray, out RaycastHit hit, pickupRange)) return null;
+
+        ObjectController controller = hit.collider.GetComponent<ObjectController>();
+        return controller != null && controller.canBePickedUp
+            ? hit.collider.gameObject
+            : null;
+    }
+
+    private void HighlightObject(GameObject targetObject)
+    {
+        if (targetObject == null || highlightMaterial == null) return;
+
+        Renderer targetRenderer = targetObject.GetComponent<Renderer>();
+        if (targetRenderer == null) return;
+
+        originalMaterials = targetRenderer.sharedMaterials;
+        Material[] highlightedMaterials = new Material[originalMaterials.Length];
+        for (int i = 0; i < highlightedMaterials.Length; i++)
+        {
+            highlightedMaterials[i] = highlightMaterial;
+        }
+
+        targetRenderer.sharedMaterials = highlightedMaterials;
+        highlightedObject = targetObject;
+        highlightedRenderer = targetRenderer;
     }
 
     private void RestoreHighlightedObject()
@@ -576,4 +580,6 @@ public class XRManager : MonoBehaviour
         highlightedRenderer = null;
         originalMaterials = null;
     }
+
+    #endregion
 }
