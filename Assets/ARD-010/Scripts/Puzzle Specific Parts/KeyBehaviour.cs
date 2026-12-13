@@ -8,7 +8,7 @@ public class KeyBehaviour : MonoBehaviour
         {
             other.gameObject.GetComponent<Codebox>().keypadCodeHint.SetActive(true);
             gameObject.SetActive(false);
-            GameObject.Find("XRManager").GetComponent<XRManager>().DropObject();
+            GameObject.Find("XRManager").GetComponent<XRManager>().ThrowObject();
         }
     }
 }
