@@ -8,9 +8,9 @@
 
 **Programming Language:** C#
 
-**Submission Release:**
+**Submission Release:** [v0.2](https://github.com/rielvis/ARD_010_Prototype/releases/tag/v0.2)
 
-**Submission Commit:**
+**Submission Commit:** bfdc60f073e522387ed6985f9afcc5855fb1e7e3
 
 ---
 
