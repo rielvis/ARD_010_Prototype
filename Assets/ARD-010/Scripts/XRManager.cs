@@ -22,7 +22,7 @@ public class XRManager : MonoBehaviour
 
     [Header("Puzzle Root")]
     private bool puzzleIsPlaced;
-    private float scaleInRate;
+    public GameObject floorPlane;
     public GameObject puzzleRootInstance;
     public GameObject puzzleRootPrefab;
     private bool isPlacingPuzzle;
@@ -155,8 +155,6 @@ public class XRManager : MonoBehaviour
     {
         if (inventoryManager.heldItem == null || !inventoryManager.isHoldingItem) return;
 
-        
-
         if (inventoryManager.heldItem.GetComponent<ObjectController>().side == ObjectController.Sides.A)
         {
             inventoryManager.heldItem.transform.SetParent(sides[0]);
@@ -254,6 +252,8 @@ public class XRManager : MonoBehaviour
 
         ARAnchor anchor = result.value;
         puzzleRootInstance.transform.SetParent(anchor.transform, true);
+        GameObject floor = Instantiate(floorPlane, anchor.transform);
+        floor.transform.localPosition = new Vector3(0,0,0);
         RestoreOriginalMaterials();
         puzzleIsPlaced = true;
     }
