@@ -1,7 +1,7 @@
 # CREDITS
 Project: ARD-010 Prototype
-Team: 2500162 (Solo)
-Last updated: 19/11/2026
+Developer: 2500162
+Last updated: 13/12/2026
 
 ---
 
@@ -15,10 +15,4 @@ Last updated: 19/11/2026
 
 - "No Coffee Cups free icon" by juicy_fish, Source: [Flaticon](https://www.flaticon.com/free-icon/no-coffee-cups_2029317), License: [Personal & Commercial with Attribution](https://www.flaticon.com/free-icon/no-coffee-cups_2029317#)
 
-## Audio
-
-
-## Fonts
-
-
-## Code / Shaders / Plugins
+- "Cherry Veneer" by Jenelle van Heerden, Source: [PolyHaven](https://polyhaven.com/a/cherry_veneer), License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
