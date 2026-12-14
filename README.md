@@ -16,7 +16,7 @@
 
 This Unity project intends to contain a simple AR game prototype (as well as tutorial practice work). 
 
-The main project files for the prototype submission are contained within [/Assets/ARD-010]() and count towards LO2.
+The main project files for the prototype submission are contained within [/Assets/ARD-010/](/Assets/ARD-010/) and count towards LO2.
 
 See [AI_Use_Record.md](/AI_Use_Record.md) for a record of all instances of AI usage in developing this project.
 
